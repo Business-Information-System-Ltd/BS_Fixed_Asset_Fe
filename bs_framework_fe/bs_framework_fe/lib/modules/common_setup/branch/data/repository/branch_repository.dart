@@ -59,6 +59,7 @@ class BranchRepository {
     required bool isHeadOffice,
     required bool isBankBranch,
     required bool isActive,
+ 
   }) async {
     final dto =
         BranchCreateRequestDto(
@@ -105,6 +106,7 @@ Future<Branch> updateBranch({
     required bool isHeadOffice,
     required bool isBankBranch,
     required bool isActive,
+  
   }) async {
     final dto =
         BranchUpdateRequestDto(
@@ -128,6 +130,8 @@ Future<Branch> updateBranch({
           isBankBranch,
       isActive:
           isActive,
+        
+          
     );
 
     final response =

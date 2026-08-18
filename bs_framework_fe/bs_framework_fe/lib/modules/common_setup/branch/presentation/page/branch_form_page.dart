@@ -26,8 +26,7 @@ import '../../../../../shared/buttons/bs_new_button.dart';
 import '../../../../../shared/buttons/bs_save_button.dart';
 
 import '../../../../../shared/inputs/bs_checkbox_field.dart';
-import '../../../../../shared/inputs/bs_dropdown_field.dart';
-// import '../../../../../shared/inputs/bs_text_field.dart';
+/// import '../../../../../shared/inputs/bs_text_field.dart';
 
 import '../../../../../shared/layout/bs_detail_area.dart';
 import '../../../../../shared/layout/bs_form_action_bar.dart';
@@ -588,16 +587,42 @@ class _StatusTab extends StatelessWidget {
               onChanged: enabled ? onChanged : (_) {},
             ),
 
-            BsDateField(
-              label: 'Effective From',
-              controller: TextEditingController(
-                text: _formatDate(effectiveFrom),
+             GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: enabled
+                  ? () => _selectDate(
+                      context,
+                      currentDate: effectiveFrom,
+                      onChanged: onEffectiveFromChanged,
+                    )
+                  : null,
+              child: AbsorbPointer(
+                child: BsDateField(
+                  label: 'Effective From',
+                  controller: TextEditingController(
+                    text: _formatDate(effectiveFrom),
+                  ),
+                ),
               ),
             ),
 
-            BsDateField(
-              label: 'Effective To',
-              controller: TextEditingController(text: _formatDate(effectiveTo)),
+GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onTap: enabled
+                  ? () => _selectDate(
+                      context,
+                      currentDate: effectiveTo,
+                      onChanged: onEffectiveToChanged,
+                    )
+                  : null,
+              child: AbsorbPointer(
+                child: BsDateField(
+                  label: 'Effective To',
+                  controller: TextEditingController(
+                    text: _formatDate(effectiveTo),
+                  ),
+                ),
+              ),
             ),
           ],
         ),

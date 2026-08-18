@@ -143,13 +143,9 @@ class BranchFormState {
       isInventoryStorable: isInventoryStorable ?? this.isInventoryStorable,
       isAssetAssignable: isAssetAssignable ?? this.isAssetAssignable,
       isActive: isActive ?? this.isActive,
-      effectiveFrom:
-          effectiveFrom ??
-              this.effectiveFrom,
+      effectiveFrom: effectiveFrom ?? this.effectiveFrom,
 
-      effectiveTo:
-          effectiveTo ??
-              this.effectiveTo,
+      effectiveTo: effectiveTo ?? this.effectiveTo,
       loading: loading ?? this.loading,
       saving: saving ?? this.saving,
       isDirty: isDirty ?? this.isDirty,
@@ -198,18 +194,16 @@ class BranchFormController extends StateNotifier<BranchFormState> {
         zoneCode: branch.zoneCode,
         isHeadOffice: branch.isHeadOffice,
         isBankBranch: branch.isBankBranch,
-        isCostCenter:
-            false,
+        isCostCenter: branch.isCostCenter,
 
-        isProfitCenter:
-            false,
+        isProfitCenter: branch.isProfitCenter,
 
-        isInventoryStorable:
-            false,
+        isInventoryStorable: branch.isInventoryStorable,
 
-        isAssetAssignable:
-            false,
+        isAssetAssignable: branch.isAssetAssignable,
         isActive: branch.isActive,
+        effectiveFrom: branch.effectiveFrom,
+        effectiveTo: branch.effectiveTo,
         loading: false,
         isDirty: false,
         clearError: true,
@@ -264,9 +258,7 @@ class BranchFormController extends StateNotifier<BranchFormState> {
     );
   }
 
-  void updateIsCostCenter(
-    bool value,
-  ) {
+  void updateIsCostCenter(bool value) {
     state = state.copyWith(
       isCostCenter: value,
       isDirty: true,
@@ -274,9 +266,7 @@ class BranchFormController extends StateNotifier<BranchFormState> {
     );
   }
 
-  void updateIsProfitCenter(
-    bool value,
-  ) {
+  void updateIsProfitCenter(bool value) {
     state = state.copyWith(
       isProfitCenter: value,
       isDirty: true,
@@ -284,9 +274,7 @@ class BranchFormController extends StateNotifier<BranchFormState> {
     );
   }
 
-  void updateIsInventoryStorable(
-    bool value,
-  ) {
+  void updateIsInventoryStorable(bool value) {
     state = state.copyWith(
       isInventoryStorable: value,
       isDirty: true,
@@ -294,9 +282,7 @@ class BranchFormController extends StateNotifier<BranchFormState> {
     );
   }
 
-  void updateIsAssetAssignable(
-    bool value,
-  ) {
+  void updateIsAssetAssignable(bool value) {
     state = state.copyWith(
       isAssetAssignable: value,
       isDirty: true,
@@ -304,21 +290,11 @@ class BranchFormController extends StateNotifier<BranchFormState> {
     );
   }
 
-  
-
-  void updateIsActive(
-    bool value,
-  ) {
-    state = state.copyWith(
-      isActive: value,
-      isDirty: true,
-      clearError: true,
-    );
+  void updateIsActive(bool value) {
+    state = state.copyWith(isActive: value, isDirty: true, clearError: true);
   }
 
-  void updateEffectiveFrom(
-    DateTime? value,
-  ) {
+  void updateEffectiveFrom(DateTime? value) {
     state = state.copyWith(
       effectiveFrom: value,
       isDirty: true,
@@ -326,17 +302,9 @@ class BranchFormController extends StateNotifier<BranchFormState> {
     );
   }
 
-  void updateEffectiveTo(
-    DateTime? value,
-  ) {
-    state = state.copyWith(
-      effectiveTo: value,
-      isDirty: true,
-      clearError: true,
-    );
+  void updateEffectiveTo(DateTime? value) {
+    state = state.copyWith(effectiveTo: value, isDirty: true, clearError: true);
   }
-
- 
 
   bool validate() {
     if (state.legalEntityId == null) {
@@ -375,15 +343,11 @@ class BranchFormController extends StateNotifier<BranchFormState> {
       return false;
     }
 
-   if (state.effectiveFrom != null &&
+    if (state.effectiveFrom != null &&
         state.effectiveTo != null &&
-        state.effectiveTo!
-            .isBefore(
-          state.effectiveFrom!,
-        )) {
+        state.effectiveTo!.isBefore(state.effectiveFrom!)) {
       state = state.copyWith(
-        error:
-            'Effective To cannot be before Effective From.',
+        error: 'Effective To cannot be before Effective From.',
       );
 
       return false;
@@ -413,7 +377,15 @@ class BranchFormController extends StateNotifier<BranchFormState> {
           zoneCode: state.zoneCode,
           isHeadOffice: state.isHeadOffice,
           isBankBranch: state.isBankBranch,
+          isCostCenter: state.isCostCenter,
+          isProfitCenter: state.isProfitCenter,
+          isInventoryStorable: state.isInventoryStorable,
+          isAssetAssignable: state.isAssetAssignable,
+
           isActive: state.isActive,
+
+          effectiveFrom: state.effectiveFrom,
+          effectiveTo: state.effectiveTo,
         );
       } else {
         saved = await _repository.updateBranch(
@@ -427,7 +399,15 @@ class BranchFormController extends StateNotifier<BranchFormState> {
           zoneCode: state.zoneCode,
           isHeadOffice: state.isHeadOffice,
           isBankBranch: state.isBankBranch,
+          isCostCenter: state.isCostCenter,
+          isProfitCenter: state.isProfitCenter,
+          isInventoryStorable: state.isInventoryStorable,
+          isAssetAssignable: state.isAssetAssignable,
+
           isActive: state.isActive,
+
+          effectiveFrom: state.effectiveFrom,
+          effectiveTo: state.effectiveTo,
         );
       }
 

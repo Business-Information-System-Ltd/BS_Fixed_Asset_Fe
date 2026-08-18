@@ -30,6 +30,7 @@ class BranchUpdateRequestDto {
     required this.isHeadOffice,
     required this.isBankBranch,
     required this.isActive,
+    
   });
 
   final int legalEntity;

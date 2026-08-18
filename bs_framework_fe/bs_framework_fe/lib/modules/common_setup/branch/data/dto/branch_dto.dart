@@ -1,3 +1,112 @@
+// /*
+// ===============================================================================
+//  BizSoft Frontend Framework
+// ===============================================================================
+
+//  File Name    : branch_dto.dart
+//  Purpose      : Branch API response DTO.
+//  Company      : BizSoft Systems
+//  Created By   : BizSoft Frontend Framework Team
+
+//  Notes        :
+//  - This is a common framework widget or source file.
+//  - Do not add FAR, HR, Partner, or module-specific business logic here unless this file is inside a module folder.
+//  - Use Theme.of(context) to support future theme changes where UI styling is needed.
+//  - Business screens should use BizSoft reusable widgets instead of raw Flutter widgets.
+
+// ===============================================================================
+// */
+// class BranchDto {
+//   const BranchDto({
+//     required this.id,
+//     required this.organizationUnit,
+//     required this.branchCode,
+//     required this.branchName,
+//     required this.legalEntity,
+//     required this.branchType,
+//     this.branchManagerId,
+//     this.regionCode,
+//     this.zoneCode,
+//     required this.isHeadOffice,
+//     required this.isBankBranch,
+//     required this.isActive,
+//     this.createdAt,
+//     this.updatedAt,
+//   });
+
+//   final int id;
+//   final int organizationUnit;
+
+//   final String branchCode;
+//   final String branchName;
+
+//   final int legalEntity;
+
+//   final String branchType;
+//   final String? branchManagerId;
+
+//   final String? regionCode;
+//   final String? zoneCode;
+
+//   final bool isHeadOffice;
+//   final bool isBankBranch;
+//   final bool isActive;
+
+//   final DateTime? createdAt;
+//   final DateTime? updatedAt;
+
+//   factory BranchDto.fromJson(Map<String, dynamic> json) {
+//     return BranchDto(
+//       id: json['id'] as int? ?? 0,
+
+//       organizationUnit:
+//           json['organization_unit'] as int? ?? 0,
+
+//       branchCode:
+//           json['branch_code']?.toString() ?? '',
+
+//       branchName:
+//           json['branch_name']?.toString() ?? '',
+
+//       legalEntity:
+//           json['legal_entity'] as int? ?? 0,
+
+//       branchType:
+//           json['branch_type']?.toString() ?? '',
+
+//       branchManagerId:
+//           json['branch_manager_id']?.toString(),
+
+//       regionCode:
+//           json['region_code']?.toString(),
+
+//       zoneCode:
+//           json['zone_code']?.toString(),
+
+//       isHeadOffice:
+//           json['is_head_office'] == true,
+
+//       isBankBranch:
+//           json['is_bank_branch'] == true,
+
+//       isActive:
+//           json['is_active'] == true,
+
+//       createdAt: json['created_at'] != null
+//           ? DateTime.tryParse(
+//               json['created_at'].toString(),
+//             )
+//           : null,
+
+//       updatedAt: json['updated_at'] != null
+//           ? DateTime.tryParse(
+//               json['updated_at'].toString(),
+//             )
+//           : null,
+//     );
+//   }
+// }
+
 class BranchDto {
   const BranchDto({
     required this.id,
