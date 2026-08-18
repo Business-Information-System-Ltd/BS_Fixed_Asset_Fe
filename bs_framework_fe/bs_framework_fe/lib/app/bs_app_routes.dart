@@ -23,6 +23,7 @@ import '../features/partners/presentation/screens/partner_basic_information_scre
 import '../features/suppliers/presentation/screens/supplier_form_screen.dart';
 
 // import '../modules/common_setup/branch/presentation/page/branch_form_page.dart';
+import '../modules/common_setup/branch/presentation/page/branch_form_page.dart';
 import '../modules/common_setup/branch/presentation/page/branch_list_page.dart';
 // import '../modules/common_setup/branch/presentation/page/branch_view_page.dart';
 import '../modules/common_setup/currency/presentation/page/currency_form_page.dart';
@@ -137,11 +138,11 @@ class BsAppRoutes {
             //     return BranchViewPage(branchId: id);
             //   },
             // ),
-            // GoRoute(
-            //   name: BsRouteNames.branchForm,
-            //   path: '/common/branches/new',
-            //   builder: (context, state) => const BranchFormPage(),
-            // ),
+            GoRoute(
+              name: BsRouteNames.branchForm,
+              path: '/common/branches/new',
+              builder: (context, state) => const BranchFormPage(),
+            ),
             // GoRoute(
             //   path: '/common/branches/:id',
             //   builder: (context, state) => BranchFormPage(

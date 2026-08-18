@@ -37,11 +37,19 @@ class BranchApiService {
   final BsCrudApiService _crud;
 
 Future<List<BranchDto>> getBranches({
+  int? legalEntityId,
   String? branchType,
   String? status,
   String? search,
 }) async {
   final queryParameters = <String, dynamic>{};
+  if (legalEntityId != null) {
+      queryParameters[
+        'legal_entity'
+      ] = legalEntityId;
+    }
+    
+  
 
   if (branchType != null && branchType.trim().isNotEmpty) {
     queryParameters['branch_type'] = branchType.trim();

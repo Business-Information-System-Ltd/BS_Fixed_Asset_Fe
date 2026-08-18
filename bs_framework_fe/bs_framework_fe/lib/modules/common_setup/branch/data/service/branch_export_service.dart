@@ -27,11 +27,18 @@ class BranchExportService {
       '/api/erp-organization/organization/branches/export/pdf/';
 
   Future<Uint8List> downloadPdf({
+    int? legalEntityId,
     String? branchType,
     String? status,
     String? search,
   }) async {
     final queryParameters = <String, dynamic>{};
+    if (legalEntityId !=
+        null) {
+      queryParameters[
+        'legal_entity'
+      ] = legalEntityId;
+    }
 
     if (branchType != null &&
         branchType.trim().isNotEmpty) {

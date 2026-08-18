@@ -1,115 +1,460 @@
-// /*
-// ===============================================================================
-//  BizSoft Frontend Framework
-// ===============================================================================
+/*
+===============================================================================
+ BizSoft Frontend Framework
+===============================================================================
 
-//  File Name    : branch_form_controller.dart
-//  Purpose      : Branch form controller.
-//  Company      : BizSoft Systems
-//  Created By   : BizSoft Frontend Framework Team
+ File Name    : branch_form_controller.dart
+ Purpose      : Branch form controller.
+ Company      : BizSoft Systems
+ Created By   : BizSoft Frontend Framework Team
 
-//  Notes        :
-//  - This is a module controller for the Branch golden example.
-//  - Handles load, create, update, and delete operations.
-//  - Uses Riverpod legacy StateNotifier API exposed by flutter_riverpod/legacy.dart.
+===============================================================================
+*/
 
-// ===============================================================================
-// */
-// import 'package:flutter_riverpod/flutter_riverpod.dart';
-// import 'package:flutter_riverpod/legacy.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/legacy.dart';
 
-// import '../../domain/model/branch.dart';
-// import 'branch_list_controller.dart';
+import '../../../../../core/legal_entity/bs_current_legal_entity_provider.dart';
 
-// class BranchFormState {
-//   const BranchFormState({
-//     this.branch,
-//     this.loading = false,
-//     this.saving = false,
-//     this.error,
-//   });
+import '../../data/repository/branch_repository.dart';
+import '../../domain/model/branch.dart';
 
-//   final Branch? branch;
-//   final bool loading;
-//   final bool saving;
-//   final String? error;
+import 'branch_list_controller.dart';
 
-//   BranchFormState copyWith({
-//     Branch? branch,
-//     bool? loading,
-//     bool? saving,
-//     String? error,
-//     bool clearError = false,
-//   }) {
-//     return BranchFormState(
-//       branch: branch ?? this.branch,
-//       loading: loading ?? this.loading,
-//       saving: saving ?? this.saving,
-//       error: clearError ? null : error ?? this.error,
-//     );
-//   }
-// }
+final branchFormRepositoryProvider = Provider<BranchRepository>((ref) {
+  return ref.watch(branchRepositoryProvider);
+});
 
-// class BranchFormController extends StateNotifier<BranchFormState> {
-//   BranchFormController(this._ref, this._branchId) : super(const BranchFormState()) {
-//     if (_branchId != null) {
-//       load(_branchId);
-//     }
-//   }
+final branchFormControllerProvider =
+    StateNotifierProvider.family<BranchFormController, BranchFormState, int?>((
+      ref,
+      branchId,
+    ) {
+      final currentLegalEntity = ref.watch(bsCurrentLegalEntityProvider);
 
-//   final Ref _ref;
-//   final int? _branchId;
+      return BranchFormController(
+        repository: ref.watch(branchFormRepositoryProvider),
+        branchId: branchId,
+        currentLegalEntityId: currentLegalEntity?.id,
+      );
+    });
 
-//   Future<void> load(int? id) async {
-//     if (id == null) {
-//       return;
-//     }
-//     state = state.copyWith(loading: true, clearError: true);
-//     try {
-//       final branch = await _ref.read(branchRepositoryProvider).getBranchById(id);
-//       state = state.copyWith(branch: branch, loading: false);
-//     } catch (error) {
-//       state = state.copyWith(loading: false, error: error.toString());
-//     }
-//   }
+class BranchFormState {
+  const BranchFormState({
+    this.branch,
+    this.branchId,
+    this.legalEntityId,
+    this.branchCode = '',
+    this.branchName = '',
+    this.branchType,
+    this.branchManagerId,
+    this.regionCode,
+    this.zoneCode,
+    this.isHeadOffice = false,
+    this.isBankBranch = false,
+    this.isCostCenter = false,
+    this.isProfitCenter = false,
+    this.isInventoryStorable = false,
+    this.isAssetAssignable = false,
+    this.isActive = true,
+    this.effectiveFrom,
+    this.effectiveTo,
+    this.loading = false,
+    this.saving = false,
+    this.isDirty = false,
+    this.error,
+    this.loadVersion = 0,
+  });
 
-//   Future<Branch?> save({
-//     required String code,
-//     required String name,
-//     required bool isActive,
-//   }) async {
-//     state = state.copyWith(saving: true, clearError: true);
-//     try {
-//       final repository = _ref.read(branchRepositoryProvider);
-//       final saved = _branchId == null
-//           ? await repository.createBranch(code: code, name: name, isActive: isActive)
-//           : await repository.updateBranch(id: _branchId, code: code, name: name, isActive: isActive);
-//       _ref.invalidate(branchListControllerProvider);
-//       state = state.copyWith(branch: saved, saving: false);
-//       return saved;
-//     } catch (error) {
-//       state = state.copyWith(saving: false, error: error.toString());
-//       return null;
-//     }
-//   }
+  final Branch? branch;
 
-//   Future<void> delete() async {
-//     final id = _branchId;
-//     if (id == null) {
-//       return;
-//     }
-//     state = state.copyWith(saving: true, clearError: true);
-//     try {
-//       await _ref.read(branchRepositoryProvider).deleteBranch(id);
-//       _ref.invalidate(branchListControllerProvider);
-//       state = state.copyWith(saving: false);
-//     } catch (error) {
-//       state = state.copyWith(saving: false, error: error.toString());
-//     }
-//   }
-// }
+  final int? branchId;
 
-// final branchFormControllerProvider = StateNotifierProvider.autoDispose
-//     .family<BranchFormController, BranchFormState, int?>((ref, branchId) {
-//   return BranchFormController(ref, branchId);
-// });
+  final int? legalEntityId;
+
+  final String branchCode;
+  final String branchName;
+
+  final String? branchType;
+
+  final String? branchManagerId;
+
+  final String? regionCode;
+  final String? zoneCode;
+
+  final bool isHeadOffice;
+  final bool isBankBranch;
+  final bool isCostCenter;
+  final bool isProfitCenter;
+  final bool isInventoryStorable;
+  final bool isAssetAssignable;
+  final bool isActive;
+  final DateTime? effectiveFrom;
+
+  final DateTime? effectiveTo;
+  final bool loading;
+  final bool saving;
+  final bool isDirty;
+
+  final String? error;
+
+  final int loadVersion;
+
+  BranchFormState copyWith({
+    Branch? branch,
+    int? branchId,
+    int? legalEntityId,
+    String? branchCode,
+    String? branchName,
+    String? branchType,
+    String? branchManagerId,
+    String? regionCode,
+    String? zoneCode,
+    bool? isHeadOffice,
+    bool? isBankBranch,
+    bool? isCostCenter,
+    bool? isProfitCenter,
+    bool? isInventoryStorable,
+    bool? isAssetAssignable,
+    bool? isActive,
+    DateTime? effectiveFrom,
+    DateTime? effectiveTo,
+    bool? loading,
+    bool? saving,
+    bool? isDirty,
+    String? error,
+    bool clearError = false,
+    int? loadVersion,
+  }) {
+    return BranchFormState(
+      branch: branch ?? this.branch,
+      branchId: branchId ?? this.branchId,
+      legalEntityId: legalEntityId ?? this.legalEntityId,
+      branchCode: branchCode ?? this.branchCode,
+      branchName: branchName ?? this.branchName,
+      branchType: branchType ?? this.branchType,
+      branchManagerId: branchManagerId ?? this.branchManagerId,
+      regionCode: regionCode ?? this.regionCode,
+      zoneCode: zoneCode ?? this.zoneCode,
+      isHeadOffice: isHeadOffice ?? this.isHeadOffice,
+      isBankBranch: isBankBranch ?? this.isBankBranch,
+      isCostCenter: isCostCenter ?? this.isCostCenter,
+      isProfitCenter: isProfitCenter ?? this.isProfitCenter,
+      isInventoryStorable: isInventoryStorable ?? this.isInventoryStorable,
+      isAssetAssignable: isAssetAssignable ?? this.isAssetAssignable,
+      isActive: isActive ?? this.isActive,
+      effectiveFrom:
+          effectiveFrom ??
+              this.effectiveFrom,
+
+      effectiveTo:
+          effectiveTo ??
+              this.effectiveTo,
+      loading: loading ?? this.loading,
+      saving: saving ?? this.saving,
+      isDirty: isDirty ?? this.isDirty,
+      error: clearError ? null : error ?? this.error,
+      loadVersion: loadVersion ?? this.loadVersion,
+    );
+  }
+}
+
+class BranchFormController extends StateNotifier<BranchFormState> {
+  BranchFormController({
+    required BranchRepository repository,
+    required int? branchId,
+    required int? currentLegalEntityId,
+  }) : _repository = repository,
+       _branchId = branchId,
+       super(
+         BranchFormState(
+           branchId: branchId,
+           legalEntityId: currentLegalEntityId,
+           loading: branchId != null,
+         ),
+       ) {
+    if (branchId != null) {
+      _load(branchId);
+    }
+  }
+
+  final BranchRepository _repository;
+
+  final int? _branchId;
+
+  Future<void> _load(int id) async {
+    try {
+      final branch = await _repository.getBranchById(id);
+
+      state = state.copyWith(
+        branch: branch,
+        branchId: branch.id,
+        legalEntityId: branch.legalEntity,
+        branchCode: branch.branchCode,
+        branchName: branch.branchName,
+        branchType: branch.branchType.trim().isEmpty ? null : branch.branchType,
+        branchManagerId: branch.branchManagerId,
+        regionCode: branch.regionCode,
+        zoneCode: branch.zoneCode,
+        isHeadOffice: branch.isHeadOffice,
+        isBankBranch: branch.isBankBranch,
+        isCostCenter:
+            false,
+
+        isProfitCenter:
+            false,
+
+        isInventoryStorable:
+            false,
+
+        isAssetAssignable:
+            false,
+        isActive: branch.isActive,
+        loading: false,
+        isDirty: false,
+        clearError: true,
+        loadVersion: state.loadVersion + 1,
+      );
+    } catch (error) {
+      state = state.copyWith(loading: false, error: error.toString());
+    }
+  }
+
+  void updateBranchCode(String value) {
+    state = state.copyWith(branchCode: value, isDirty: true, clearError: true);
+  }
+
+  void updateBranchName(String value) {
+    state = state.copyWith(branchName: value, isDirty: true, clearError: true);
+  }
+
+  void updateBranchType(String? value) {
+    state = state.copyWith(branchType: value, isDirty: true, clearError: true);
+  }
+
+  void updateRegion(String? value) {
+    state = state.copyWith(regionCode: value, isDirty: true, clearError: true);
+  }
+
+  void updateZone(String? value) {
+    state = state.copyWith(zoneCode: value, isDirty: true, clearError: true);
+  }
+
+  void updateBranchManagerId(String value) {
+    state = state.copyWith(
+      branchManagerId: value.trim().isEmpty ? null : value.trim(),
+      isDirty: true,
+      clearError: true,
+    );
+  }
+
+  void updateIsHeadOffice(bool value) {
+    state = state.copyWith(
+      isHeadOffice: value,
+      isDirty: true,
+      clearError: true,
+    );
+  }
+
+  void updateIsBankBranch(bool value) {
+    state = state.copyWith(
+      isBankBranch: value,
+      isDirty: true,
+      clearError: true,
+    );
+  }
+
+  void updateIsCostCenter(
+    bool value,
+  ) {
+    state = state.copyWith(
+      isCostCenter: value,
+      isDirty: true,
+      clearError: true,
+    );
+  }
+
+  void updateIsProfitCenter(
+    bool value,
+  ) {
+    state = state.copyWith(
+      isProfitCenter: value,
+      isDirty: true,
+      clearError: true,
+    );
+  }
+
+  void updateIsInventoryStorable(
+    bool value,
+  ) {
+    state = state.copyWith(
+      isInventoryStorable: value,
+      isDirty: true,
+      clearError: true,
+    );
+  }
+
+  void updateIsAssetAssignable(
+    bool value,
+  ) {
+    state = state.copyWith(
+      isAssetAssignable: value,
+      isDirty: true,
+      clearError: true,
+    );
+  }
+
+  
+
+  void updateIsActive(
+    bool value,
+  ) {
+    state = state.copyWith(
+      isActive: value,
+      isDirty: true,
+      clearError: true,
+    );
+  }
+
+  void updateEffectiveFrom(
+    DateTime? value,
+  ) {
+    state = state.copyWith(
+      effectiveFrom: value,
+      isDirty: true,
+      clearError: true,
+    );
+  }
+
+  void updateEffectiveTo(
+    DateTime? value,
+  ) {
+    state = state.copyWith(
+      effectiveTo: value,
+      isDirty: true,
+      clearError: true,
+    );
+  }
+
+ 
+
+  bool validate() {
+    if (state.legalEntityId == null) {
+      state = state.copyWith(error: 'Legal Entity is required.');
+
+      return false;
+    }
+
+    if (state.branchCode.trim().isEmpty) {
+      state = state.copyWith(error: 'Branch Code is required.');
+
+      return false;
+    }
+
+    if (state.branchName.trim().isEmpty) {
+      state = state.copyWith(error: 'Branch Name is required.');
+
+      return false;
+    }
+
+    if (state.branchType == null || state.branchType!.trim().isEmpty) {
+      state = state.copyWith(error: 'Branch Type is required.');
+
+      return false;
+    }
+
+    if (state.regionCode == null || state.regionCode!.trim().isEmpty) {
+      state = state.copyWith(error: 'Region is required.');
+
+      return false;
+    }
+
+    if (state.zoneCode == null || state.zoneCode!.trim().isEmpty) {
+      state = state.copyWith(error: 'Zone is required.');
+
+      return false;
+    }
+
+   if (state.effectiveFrom != null &&
+        state.effectiveTo != null &&
+        state.effectiveTo!
+            .isBefore(
+          state.effectiveFrom!,
+        )) {
+      state = state.copyWith(
+        error:
+            'Effective To cannot be before Effective From.',
+      );
+
+      return false;
+    }
+
+    return true;
+  }
+
+  Future<Branch?> save() async {
+    if (!validate()) {
+      return null;
+    }
+
+    state = state.copyWith(saving: true, clearError: true);
+
+    try {
+      final Branch saved;
+
+      if (_branchId == null) {
+        saved = await _repository.createBranch(
+          legalEntity: state.legalEntityId!,
+          branchCode: state.branchCode.trim().toUpperCase(),
+          branchName: state.branchName.trim(),
+          branchType: state.branchType!.trim(),
+          branchManagerId: state.branchManagerId,
+          regionCode: state.regionCode,
+          zoneCode: state.zoneCode,
+          isHeadOffice: state.isHeadOffice,
+          isBankBranch: state.isBankBranch,
+          isActive: state.isActive,
+        );
+      } else {
+        saved = await _repository.updateBranch(
+          id: _branchId,
+          legalEntity: state.legalEntityId!,
+          branchCode: state.branchCode.trim().toUpperCase(),
+          branchName: state.branchName.trim(),
+          branchType: state.branchType!.trim(),
+          branchManagerId: state.branchManagerId,
+          regionCode: state.regionCode,
+          zoneCode: state.zoneCode,
+          isHeadOffice: state.isHeadOffice,
+          isBankBranch: state.isBankBranch,
+          isActive: state.isActive,
+        );
+      }
+
+      state = state.copyWith(
+        branch: saved,
+        branchId: saved.id,
+        legalEntityId: saved.legalEntity,
+        branchCode: saved.branchCode,
+        branchName: saved.branchName,
+        branchType: saved.branchType,
+        branchManagerId: saved.branchManagerId,
+        regionCode: saved.regionCode,
+        zoneCode: saved.zoneCode,
+        isHeadOffice: saved.isHeadOffice,
+        isBankBranch: saved.isBankBranch,
+        isActive: saved.isActive,
+        saving: false,
+        isDirty: false,
+        clearError: true,
+        loadVersion: state.loadVersion + 1,
+      );
+
+      return saved;
+    } catch (error) {
+      state = state.copyWith(saving: false, error: error.toString());
+
+      return null;
+    }
+  }
+}

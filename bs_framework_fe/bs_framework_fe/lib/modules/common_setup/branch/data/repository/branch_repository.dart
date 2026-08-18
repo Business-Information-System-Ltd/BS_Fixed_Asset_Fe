@@ -17,6 +17,8 @@
 ===============================================================================
 */
 import '../../domain/model/branch.dart';
+import '../dto/branch_create_request_dto.dart';
+import '../dto/branch_update_request_dto.dart';
 import '../mapper/branch_mapper.dart';
 import '../service/branch_api_service.dart';
 
@@ -26,11 +28,14 @@ class BranchRepository {
   final BranchApiService _apiService;
 
   Future<List<Branch>> getBranches({
+    int? legalEntityId,
     String? status,
     String? branchType,
     String? search,
   }) async {
     final dtos = await _apiService.getBranches(
+      legalEntityId:
+          legalEntityId,
       status: status,
       branchType: branchType,
       search: search,
@@ -42,16 +47,104 @@ class BranchRepository {
     final dto = await _apiService.getBranchById(id);
     return BranchMapper.fromDto(dto);
   }
-// Future<Branch> updateBranchStatus({
-//   required int id,
-//   required bool isActive,
-// }) async {
-//   final dto = await _apiService.updateBranchStatus(
-//     id: id,
-//     isActive: isActive,
-//   );
 
-//   return BranchMapper.fromDto(dto);
-// }
-  
+  Future<Branch> createBranch({
+    required int legalEntity,
+    required String branchCode,
+    required String branchName,
+    required String branchType,
+    String? branchManagerId,
+    String? regionCode,
+    String? zoneCode,
+    required bool isHeadOffice,
+    required bool isBankBranch,
+    required bool isActive,
+  }) async {
+    final dto =
+        BranchCreateRequestDto(
+      legalEntity:
+          legalEntity,
+      branchCode:
+          branchCode,
+      branchName:
+          branchName,
+      branchType:
+          branchType,
+      branchManagerId:
+          branchManagerId,
+      regionCode:
+          regionCode,
+      zoneCode:
+          zoneCode,
+      isHeadOffice:
+          isHeadOffice,
+      isBankBranch:
+          isBankBranch,
+      isActive:
+          isActive,
+    );
+
+    final response =
+        await _apiService.createBranch(
+      dto,
+    );
+
+    return BranchMapper.fromDto(
+      response,
+    );
+  }
+Future<Branch> updateBranch({
+    required int id,
+    required int legalEntity,
+    required String branchCode,
+    required String branchName,
+    required String branchType,
+    String? branchManagerId,
+    String? regionCode,
+    String? zoneCode,
+    required bool isHeadOffice,
+    required bool isBankBranch,
+    required bool isActive,
+  }) async {
+    final dto =
+        BranchUpdateRequestDto(
+      legalEntity:
+          legalEntity,
+      branchCode:
+          branchCode,
+      branchName:
+          branchName,
+      branchType:
+          branchType,
+      branchManagerId:
+          branchManagerId,
+      regionCode:
+          regionCode,
+      zoneCode:
+          zoneCode,
+      isHeadOffice:
+          isHeadOffice,
+      isBankBranch:
+          isBankBranch,
+      isActive:
+          isActive,
+    );
+
+    final response =
+        await _apiService.updateBranch(
+      id,
+      dto,
+    );
+
+    return BranchMapper.fromDto(
+      response,
+    );
+  }
+Future<void> deleteBranch(
+    int id,
+  ) {
+    return _apiService.deleteBranch(
+      id,
+    );
+  }
 }

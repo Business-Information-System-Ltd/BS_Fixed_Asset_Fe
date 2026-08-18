@@ -37,6 +37,8 @@ class _MaterialWidgetsGalleryPageState
 
   int _railIndex = 0;
   int _navIndex = 0;
+  int _bottomNavIndex = 0;
+  int _stepperIndex = 1;
   String? _dropdownValue = 'supplier';
   bool _checkboxValue = true;
   String _radioValue = 'active';
@@ -49,6 +51,7 @@ class _MaterialWidgetsGalleryPageState
   DateTime? _selectedDate;
   TimeOfDay? _selectedTime;
   DateTimeRange? _selectedRange;
+  List<int> _reorderableItems = [1, 2, 3, 4, 5];
 
   @override
   void dispose() {
@@ -62,6 +65,7 @@ class _MaterialWidgetsGalleryPageState
     return BsPage(
       title: 'Material Widgets Gallery',
       body: ListView(
+        padding: const EdgeInsets.all(16),
         children: [
           _intro(context),
           _appStructure(context),
@@ -76,6 +80,11 @@ class _MaterialWidgetsGalleryPageState
           _menus(context),
           _visualDisplay(context),
           _materialSurfaces(context),
+          _stepper(context),
+          _gestures(context),
+          _reorderableList(context),
+          _bottomSheetSection(context),
+          _dialogVariations(context),
         ],
       ),
     );
@@ -99,7 +108,7 @@ class _MaterialWidgetsGalleryPageState
           _usageText('ERP shell, menu, and navigation'),
           const SizedBox(height: 8),
           SizedBox(
-            height: 190,
+            height: 220,
             child: DecoratedBox(
               decoration: _demoBorder(context),
               child: Scaffold(
@@ -184,6 +193,40 @@ class _MaterialWidgetsGalleryPageState
               _WidgetChip(label: 'NavigationRail'),
             ],
           ),
+          const SizedBox(height: 8),
+          const Text('BottomNavigationBar:'),
+          const SizedBox(height: 4),
+          BottomNavigationBar(
+            currentIndex: _bottomNavIndex,
+            items: const [
+              BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
+              BottomNavigationBarItem(
+                icon: Icon(Icons.search),
+                label: 'Search',
+              ),
+              BottomNavigationBarItem(
+                icon: Icon(Icons.person),
+                label: 'Profile',
+              ),
+            ],
+            onTap: (index) => setState(() => _bottomNavIndex = index),
+            elevation: 0,
+            backgroundColor: Colors.transparent,
+          ),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            children: [
+              OutlinedButton(
+                onPressed: () => Scaffold.of(context).openDrawer(),
+                child: const Text('Open Drawer'),
+              ),
+              OutlinedButton(
+                onPressed: () => Scaffold.of(context).openEndDrawer(),
+                child: const Text('Open End Drawer'),
+              ),
+            ],
+          ),
         ],
       ),
     );
@@ -219,6 +262,37 @@ class _MaterialWidgetsGalleryPageState
               ],
             ),
           ),
+          const SizedBox(height: 8),
+          const Text('ExpansionPanelList (Radio style):'),
+          const SizedBox(height: 4),
+          // FIXED: Use ExpansionPanelList.radio which handles layout properly
+          ExpansionPanelList.radio(
+            initialOpenPanelValue: 0,
+            children: [
+              ExpansionPanelRadio(
+                value: 0,
+                headerBuilder: (context, isExpanded) =>
+                    const ListTile(title: Text('Payment Terms')),
+                body: const ListTile(dense: true, title: Text('Net 30 days')),
+              ),
+              ExpansionPanelRadio(
+                value: 1,
+                headerBuilder: (context, isExpanded) =>
+                    const ListTile(title: Text('Delivery Terms')),
+                body: const ListTile(
+                  dense: true,
+                  title: Text('FOB Destination'),
+                ),
+              ),
+              ExpansionPanelRadio(
+                value: 2,
+                headerBuilder: (context, isExpanded) =>
+                    const ListTile(title: Text('Payment Method')),
+                body: const ListTile(dense: true, title: Text('Bank Transfer')),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
           Wrap(
             spacing: 8,
             children: [
@@ -230,6 +304,16 @@ class _MaterialWidgetsGalleryPageState
                 onPressed: _showDialog,
                 child: const Text('Dialog'),
               ),
+            ],
+          ),
+          const Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              _WidgetChip(label: 'Card'),
+              _WidgetChip(label: 'ListTile'),
+              _WidgetChip(label: 'ExpansionTile'),
+              _WidgetChip(label: 'ExpansionPanelList'),
             ],
           ),
         ],
@@ -302,12 +386,9 @@ class _MaterialWidgetsGalleryPageState
                   children: [
                     const Text('Radio'),
                     const SizedBox(width: 8),
-                    // ignore: deprecated_member_use
                     Radio<String>(
                       value: 'active',
-                      // ignore: deprecated_member_use
                       groupValue: _radioValue,
-                      // ignore: deprecated_member_use
                       onChanged: (value) =>
                           setState(() => _radioValue = value ?? 'active'),
                     ),
@@ -343,6 +424,19 @@ class _MaterialWidgetsGalleryPageState
                   ],
                 ),
               ),
+            ],
+          ),
+          const Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              _WidgetChip(label: 'TextField'),
+              _WidgetChip(label: 'TextFormField'),
+              _WidgetChip(label: 'DropdownButtonFormField'),
+              _WidgetChip(label: 'Checkbox'),
+              _WidgetChip(label: 'Radio'),
+              _WidgetChip(label: 'Switch'),
+              _WidgetChip(label: 'Slider'),
             ],
           ),
         ],
@@ -388,6 +482,49 @@ class _MaterialWidgetsGalleryPageState
               ),
             ],
           ),
+          const SizedBox(height: 8),
+          const Text('FloatingActionButton variations:'),
+          const SizedBox(height: 4),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              FloatingActionButton(
+                onPressed: () {},
+                child: const Icon(Icons.add),
+              ),
+              FloatingActionButton.small(
+                onPressed: () {},
+                tooltip: 'FloatingActionButton.small',
+                child: const Icon(Icons.edit),
+              ),
+              FloatingActionButton.extended(
+                onPressed: () {},
+                tooltip: 'FloatingActionButton.extended',
+                icon: const Icon(Icons.save),
+                label: const Text('Save'),
+              ),
+              FloatingActionButton.large(
+                onPressed: () {},
+                tooltip: 'FloatingActionButton.large',
+                child: const Icon(Icons.upload),
+              ),
+            ],
+          ),
+          const Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              _WidgetChip(label: 'ElevatedButton'),
+              _WidgetChip(label: 'FilledButton'),
+              _WidgetChip(label: 'OutlinedButton'),
+              _WidgetChip(label: 'TextButton'),
+              _WidgetChip(label: 'IconButton'),
+              _WidgetChip(label: 'FloatingActionButton'),
+              _WidgetChip(label: 'SegmentedButton'),
+            ],
+          ),
         ],
       ),
     );
@@ -425,6 +562,12 @@ class _MaterialWidgetsGalleryPageState
                 avatar: const Icon(Icons.local_shipping_outlined, size: 18),
                 onDeleted: () {},
               ),
+              ActionChip(
+                label: const Text('ActionChip'),
+                onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('ActionChip pressed')),
+                ),
+              ),
               DropdownMenu<String>(
                 initialSelection: _dropdownMenuValue,
                 label: const Text('DropdownMenu'),
@@ -450,6 +593,18 @@ class _MaterialWidgetsGalleryPageState
                   child: const Text('MenuAnchor'),
                 ),
               ),
+            ],
+          ),
+          const Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              _WidgetChip(label: 'ChoiceChip'),
+              _WidgetChip(label: 'FilterChip'),
+              _WidgetChip(label: 'InputChip'),
+              _WidgetChip(label: 'ActionChip'),
+              _WidgetChip(label: 'DropdownMenu'),
+              _WidgetChip(label: 'MenuAnchor'),
             ],
           ),
         ],
@@ -490,6 +645,15 @@ class _MaterialWidgetsGalleryPageState
                 ],
               ),
             ),
+          ),
+          const Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              _WidgetChip(label: 'TabBar'),
+              _WidgetChip(label: 'TabBarView'),
+              _WidgetChip(label: 'DefaultTabController'),
+            ],
           ),
         ],
       ),
@@ -543,6 +707,15 @@ class _MaterialWidgetsGalleryPageState
               ],
             ),
           ),
+          const Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              _WidgetChip(label: 'DataTable'),
+              _WidgetChip(label: 'GridView'),
+              _WidgetChip(label: 'ListView'),
+            ],
+          ),
         ],
       ),
     );
@@ -563,7 +736,11 @@ class _MaterialWidgetsGalleryPageState
             children: [
               FilledButton(
                 onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('SnackBar message')),
+                  SnackBar(
+                    content: const Text('Document saved successfully'),
+                    action: SnackBarAction(label: 'Undo', onPressed: () {}),
+                    duration: const Duration(seconds: 3),
+                  ),
                 ),
                 child: const Text('SnackBar'),
               ),
@@ -579,15 +756,43 @@ class _MaterialWidgetsGalleryPageState
                 message: 'Tooltip for extra help',
                 child: Icon(Icons.info_outline),
               ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          const Text('Progress Indicators:'),
+          const SizedBox(height: 4),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
               const SizedBox(
                 width: 26,
                 height: 26,
                 child: CircularProgressIndicator(strokeWidth: 3),
               ),
               const SizedBox(
-                width: 180,
-                child: LinearProgressIndicator(value: 0.6),
+                width: 26,
+                height: 26,
+                child: CircularProgressIndicator.adaptive(strokeWidth: 3),
               ),
+              SizedBox(
+                width: 150,
+                child: const LinearProgressIndicator(value: 0.6),
+              ),
+              SizedBox(width: 150, child: const LinearProgressIndicator()),
+            ],
+          ),
+          const Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              _WidgetChip(label: 'SnackBar'),
+              _WidgetChip(label: 'AlertDialog'),
+              _WidgetChip(label: 'SimpleDialog'),
+              _WidgetChip(label: 'Tooltip'),
+              _WidgetChip(label: 'CircularProgressIndicator'),
+              _WidgetChip(label: 'LinearProgressIndicator'),
             ],
           ),
         ],
@@ -642,6 +847,16 @@ class _MaterialWidgetsGalleryPageState
                   onDateChanged: _GalleryConstants.noopDate,
                 ),
               ),
+            ],
+          ),
+          const Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              _WidgetChip(label: 'showDatePicker'),
+              _WidgetChip(label: 'showTimePicker'),
+              _WidgetChip(label: 'DateRangePickerDialog'),
+              _WidgetChip(label: 'CalendarDatePicker'),
             ],
           ),
         ],
@@ -712,6 +927,17 @@ class _MaterialWidgetsGalleryPageState
               ),
             ],
           ),
+          const Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              _WidgetChip(label: 'PopupMenuButton'),
+              _WidgetChip(label: 'DropdownMenu'),
+              _WidgetChip(label: 'MenuAnchor'),
+              _WidgetChip(label: 'MenuBar'),
+              _WidgetChip(label: 'SubmenuButton'),
+            ],
+          ),
         ],
       ),
     );
@@ -744,6 +970,19 @@ class _MaterialWidgetsGalleryPageState
                 ),
               ),
               const SizedBox(width: 92, height: 42, child: Placeholder()),
+            ],
+          ),
+          const Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              _WidgetChip(label: 'Text'),
+              _WidgetChip(label: 'Icon'),
+              _WidgetChip(label: 'Chip'),
+              _WidgetChip(label: 'Badge'),
+              _WidgetChip(label: 'CircleAvatar'),
+              _WidgetChip(label: 'Image'),
+              _WidgetChip(label: 'Placeholder'),
             ],
           ),
         ],
@@ -826,6 +1065,296 @@ class _MaterialWidgetsGalleryPageState
               ),
             ],
           ),
+          const Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              _WidgetChip(label: 'Material'),
+              _WidgetChip(label: 'Card'),
+              _WidgetChip(label: 'Drawer'),
+              _WidgetChip(label: 'BottomAppBar'),
+              _WidgetChip(label: 'NavigationDrawer'),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _stepper(BuildContext context) {
+    return BsSectionCard(
+      title: 'Stepper',
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          _usageText('Multi-step forms and wizards'),
+          const SizedBox(height: 8),
+          SizedBox(
+            height: 200,
+            child: Stepper(
+              currentStep: _stepperIndex,
+              steps: const [
+                Step(
+                  title: Text('Basic Info'),
+                  content: Text('Supplier/Partner details'),
+                  isActive: true,
+                ),
+                Step(
+                  title: Text('Address'),
+                  content: Text('Location information'),
+                  isActive: true,
+                ),
+                Step(
+                  title: Text('Review'),
+                  content: Text('Confirm all entries'),
+                  isActive: false,
+                ),
+              ],
+              onStepContinue: () {
+                if (_stepperIndex < 2) {
+                  setState(() => _stepperIndex++);
+                }
+              },
+              onStepCancel: () {
+                if (_stepperIndex > 0) {
+                  setState(() => _stepperIndex--);
+                }
+              },
+              onStepTapped: (index) => setState(() => _stepperIndex = index),
+            ),
+          ),
+          const Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [_WidgetChip(label: 'Stepper')],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _gestures(BuildContext context) {
+    return BsSectionCard(
+      title: 'Gesture & Ink',
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _usageText('Interactive containers and ripple effects'),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              InkWell(
+                onTap: () => ScaffoldMessenger.of(
+                  context,
+                ).showSnackBar(const SnackBar(content: Text('InkWell tapped'))),
+                borderRadius: BorderRadius.circular(8),
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 8,
+                  ),
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).colorScheme.primaryContainer,
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: const Text('InkWell (Ripple)'),
+                ),
+              ),
+              InkResponse(
+                onTap: () => ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('InkResponse tapped')),
+                ),
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 8,
+                  ),
+                  decoration: BoxDecoration(
+                    border: Border.all(
+                      color: Theme.of(context).colorScheme.outline,
+                    ),
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: const Text('InkResponse'),
+                ),
+              ),
+              GestureDetector(
+                onTap: () => ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('GestureDetector tapped')),
+                ),
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 8,
+                  ),
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).colorScheme.secondaryContainer,
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  child: const Text('GestureDetector'),
+                ),
+              ),
+            ],
+          ),
+          const Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              _WidgetChip(label: 'InkWell'),
+              _WidgetChip(label: 'InkResponse'),
+              _WidgetChip(label: 'GestureDetector'),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _reorderableList(BuildContext context) {
+    return BsSectionCard(
+      title: 'Reorderable List',
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          _usageText('Sortable lists and drag-and-drop'),
+          const SizedBox(height: 8),
+          SizedBox(
+            height: 200,
+            child: ReorderableListView(
+              onReorder: (oldIndex, newIndex) {
+                setState(() {
+                  if (oldIndex < newIndex) {
+                    newIndex -= 1;
+                  }
+                  final item = _reorderableItems.removeAt(oldIndex);
+                  _reorderableItems.insert(newIndex, item);
+                });
+              },
+              children: _reorderableItems.map((item) {
+                return ListTile(
+                  key: ValueKey(item),
+                  title: Text('Item $item'),
+                  leading: const Icon(Icons.drag_handle),
+                  trailing: Padding(
+                    padding: const EdgeInsets.all(10.0),
+                    child: IconButton(
+                      icon: const Icon(Icons.close),
+                      onPressed: () {
+                        setState(() {
+                          _reorderableItems.remove(item);
+                        });
+                      },
+                    ),
+                  ),
+                );
+              }).toList(),
+            ),
+          ),
+          const Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [_WidgetChip(label: 'ReorderableListView')],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _bottomSheetSection(BuildContext context) {
+    return BsSectionCard(
+      title: 'Bottom Sheets',
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _usageText('Modal and persistent bottom sheets'),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              FilledButton(
+                onPressed: _showBottomSheet,
+                child: const Text('Modal BottomSheet'),
+              ),
+              FilledButton.tonal(
+                onPressed: () {
+                  Scaffold.of(context).showBottomSheet(
+                    (context) => Container(
+                      padding: const EdgeInsets.all(16),
+                      height: 100,
+                      child: const Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Persistent BottomSheet',
+                            style: TextStyle(fontWeight: FontWeight.bold),
+                          ),
+                          SizedBox(height: 8),
+                          Text('Use for filters or quick actions'),
+                        ],
+                      ),
+                    ),
+                  );
+                },
+                child: const Text('Persistent BottomSheet'),
+              ),
+            ],
+          ),
+          const Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              _WidgetChip(label: 'showModalBottomSheet'),
+              _WidgetChip(label: 'showBottomSheet'),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _dialogVariations(BuildContext context) {
+    return BsSectionCard(
+      title: 'Dialog Variations',
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _usageText('Different dialog types for various scenarios'),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              OutlinedButton(
+                onPressed: _showDialog,
+                child: const Text('AlertDialog'),
+              ),
+              OutlinedButton(
+                onPressed: _showSimpleDialog,
+                child: const Text('SimpleDialog'),
+              ),
+              OutlinedButton(
+                onPressed: _showAboutDialog,
+                child: const Text('AboutDialog'),
+              ),
+              OutlinedButton(
+                onPressed: _showCustomDialog,
+                child: const Text('Custom Dialog'),
+              ),
+            ],
+          ),
+          const Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              _WidgetChip(label: 'AlertDialog'),
+              _WidgetChip(label: 'SimpleDialog'),
+              _WidgetChip(label: 'AboutDialog'),
+              _WidgetChip(label: 'Dialog'),
+            ],
+          ),
         ],
       ),
     );
@@ -855,7 +1384,20 @@ class _MaterialWidgetsGalleryPageState
       builder: (context) => const SafeArea(
         child: Padding(
           padding: EdgeInsets.all(16),
-          child: Text('BottomSheet for quick popup entry or filters.'),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                'Modal BottomSheet',
+                style: TextStyle(fontWeight: FontWeight.bold),
+              ),
+              SizedBox(height: 8),
+              Text('Use for quick popup entry or filters.'),
+              SizedBox(height: 16),
+              FilledButton(onPressed: null, child: Text('Apply Filter')),
+            ],
+          ),
         ),
       ),
     );
@@ -870,7 +1412,11 @@ class _MaterialWidgetsGalleryPageState
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: const Text('Close'),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: const Text('Confirm'),
           ),
         ],
       ),
@@ -891,7 +1437,54 @@ class _MaterialWidgetsGalleryPageState
             onPressed: () => Navigator.of(context).pop(),
             child: const Text('Option B'),
           ),
+          SimpleDialogOption(
+            onPressed: () => Navigator.of(context).pop(),
+            child: const Text('Option C'),
+          ),
         ],
+      ),
+    );
+  }
+
+  void _showAboutDialog() {
+    showAboutDialog(
+      context: context,
+      applicationName: 'BizSoft ERP',
+      applicationVersion: '2.0.0',
+      children: const [
+        Text('Built with Flutter and Material Design'),
+        SizedBox(height: 8),
+        Text('© 2024 BizSoft Systems'),
+      ],
+    );
+  }
+
+  void _showCustomDialog() {
+    showDialog(
+      context: context,
+      builder: (context) => Dialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(Icons.warning, size: 48, color: Colors.orange),
+              const SizedBox(height: 16),
+              const Text(
+                'Custom Dialog',
+                style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+              ),
+              const SizedBox(height: 8),
+              const Text('This is a fully customizable dialog.'),
+              const SizedBox(height: 16),
+              FilledButton(
+                onPressed: () => Navigator.pop(context),
+                child: const Text('Close'),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -942,7 +1535,7 @@ class _WidgetChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Chip(label: Text(label));
+    return Chip(label: Text(label), visualDensity: VisualDensity.compact);
   }
 }
 

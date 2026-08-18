@@ -15,6 +15,7 @@
 
 ===============================================================================
 */
+import '../../../../../core/legal_entity/bs_current_legal_entity_provider.dart';
 import '../../data/service/branch_export_service.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/legacy.dart';
@@ -37,15 +38,18 @@ final branchRepositoryProvider = Provider<BranchRepository>((ref) {
 });
 
 class BranchListController extends StateNotifier<AsyncValue<List<Branch>>> {
-  BranchListController(this._repository) : super(const AsyncValue.loading()) {
+  BranchListController(this._repository,this._legalEntityId,) : super(const AsyncValue.loading()) {
     load();
   }
 
   final BranchRepository _repository;
+  final int? _legalEntityId;
 
   String? _branchType;
   String? _status;
   String _search = '';
+  int? get legalEntityId =>
+      _legalEntityId;
   String? get branchType => _branchType;
   String? get status => _status;
   String get search => _search;
@@ -58,11 +62,23 @@ class BranchListController extends StateNotifier<AsyncValue<List<Branch>>> {
     _branchType = branchType;
     _status = status;
     _search = search ?? '';
+    if (_legalEntityId ==
+        null) {
+      state =
+          const AsyncValue.data(
+        <Branch>[],
+      );
+
+      return;
+    }
+
 
     state = const AsyncValue.loading();
 
     state = await AsyncValue.guard(
       () => _repository.getBranches(
+        legalEntityId:
+              _legalEntityId,
         branchType: _branchType,
         status: _status,
         search: _search,
@@ -85,27 +101,6 @@ class BranchListController extends StateNotifier<AsyncValue<List<Branch>>> {
   Future<void> refresh() {
     return load(branchType: null, status: null, search: null);
   }
-
-  //   Future<void> updateBranchStatus({
-  //   required int id,
-  //   required bool isActive,
-  // }) async {
-  //   try {
-  //     await _repository.updateBranchStatus(
-  //       id: id,
-  //       isActive: isActive,
-  //     );
-
-  //     await load();
-  //   } catch (error, stackTrace) {
-  //     state = AsyncValue.error(
-  //       error,
-  //       stackTrace,
-  //     );
-
-  //     await load();
-  //   }
-  // }
 }
 
 
@@ -114,5 +109,10 @@ final branchListControllerProvider =
     StateNotifierProvider<BranchListController, AsyncValue<List<Branch>>>((
       ref,
     ) {
-      return BranchListController(ref.watch(branchRepositoryProvider));
+      final currentLegalEntity =
+        ref.watch(
+      bsCurrentLegalEntityProvider,
+    );
+      return BranchListController(ref.watch(branchRepositoryProvider),
+      currentLegalEntity?.id,);
     });

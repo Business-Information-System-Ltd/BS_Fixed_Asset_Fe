@@ -4,18 +4,22 @@
 ===============================================================================
 
  File Name    : bs_user_context.dart
- Purpose      : Current user context model for shell permissions and allowed companies.
+ Purpose      : Current user context model for shell permissions,
+               allowed companies, and allowed legal entities.
  Company      : BizSoft Systems
  Created By   : BizSoft Frontend Framework Team
 
  Notes        :
- - This is a common framework widget or source file.
- - Do not add FAR, HR, Partner, or module-specific business logic here unless this file is inside a module folder.
- - Use Theme.of(context) to support future theme changes where UI styling is needed.
- - Business screens should use BizSoft reusable widgets instead of raw Flutter widgets.
+ - Legal Entity rights are temporarily mocked until real login/user-right
+   integration is available.
+ - allowedLegalEntityIds represents the Legal Entities the current user
+   is allowed to access.
+ - defaultLegalEntityId represents the Legal Entity selected when the
+   application starts.
 
 ===============================================================================
 */
+
 class BsUserContext {
   const BsUserContext({
     required this.userId,
@@ -24,14 +28,35 @@ class BsUserContext {
     this.roles = const <String>[],
     this.permissions = const <String>{},
     this.allowedCompanyIds = const <String>[],
+    this.allowedLegalEntityIds = const <int>[],
+    this.defaultLegalEntityId,
   });
 
   final String userId;
+
   final String displayName;
+
   final String email;
+
   final List<String> roles;
+
   final Set<String> permissions;
+
+ 
   final List<String> allowedCompanyIds;
 
-  String get primaryRole => roles.isEmpty ? 'User' : roles.first;
+
+  final List<int> allowedLegalEntityIds;
+
+  final int? defaultLegalEntityId;
+
+  String get primaryRole {
+    return roles.isEmpty ? 'User' : roles.first;
+  }
+
+  bool canAccessLegalEntity(int legalEntityId) {
+    return allowedLegalEntityIds.contains(
+      legalEntityId,
+    );
+  }
 }

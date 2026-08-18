@@ -16,21 +16,48 @@
 
 ===============================================================================
 */
+
+
 class BranchUpdateRequestDto {
   const BranchUpdateRequestDto({
-    required this.code,
-    required this.name,
+    required this.legalEntity,
+    required this.branchCode,
+    required this.branchName,
+    required this.branchType,
+    this.branchManagerId,
+    this.regionCode,
+    this.zoneCode,
+    required this.isHeadOffice,
+    required this.isBankBranch,
     required this.isActive,
   });
 
-  final String code;
-  final String name;
+  final int legalEntity;
+
+  final String branchCode;
+  final String branchName;
+  final String branchType;
+
+  final String? branchManagerId;
+
+  final String? regionCode;
+  final String? zoneCode;
+
+  final bool isHeadOffice;
+  final bool isBankBranch;
   final bool isActive;
 
   Map<String, dynamic> toJson() {
     return {
-      'code': code,
-      'name': name,
+      'legal_entity': legalEntity,
+      'branch_code': branchCode,
+      'branch_name': branchName,
+      'branch_type': branchType,
+      'branch_manager_id': branchManagerId,
+      'region_code': regionCode,
+      'zone_code': zoneCode,
+      'is_head_office': isHeadOffice,
+      'is_bank_branch': isBankBranch,
       'is_active': isActive,
     };
   }

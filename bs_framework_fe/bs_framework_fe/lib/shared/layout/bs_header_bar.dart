@@ -16,54 +16,115 @@
 
 ===============================================================================
 */
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/bs_app_theme.dart';
 import '../../core/shell/bs_shell_state_provider.dart';
-import '../header/bs_company_identity_selector.dart';
+
+import '../header/bs_legal_entity_selector.dart';
 import '../header/bs_help_button.dart';
 import '../header/bs_notification_button.dart';
 import '../header/bs_user_menu.dart';
+
 import '../theme/bs_theme_switcher.dart';
 
-class BsHeaderBar extends ConsumerWidget {
-  const BsHeaderBar({super.key});
+class BsHeaderBar
+    extends ConsumerWidget {
+  const BsHeaderBar({
+    super.key,
+  });
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final theme = Theme.of(context);
+  Widget build(
+    BuildContext context,
+    WidgetRef ref,
+  ) {
+    final theme =
+        Theme.of(context);
 
     return Material(
-      color: theme.colorScheme.surface,
+      color:
+          theme.colorScheme.surface,
+
       child: Container(
-        height: BsAppTheme.headerHeight,
-        padding: const EdgeInsets.symmetric(horizontal: 10),
-        decoration: BoxDecoration(
-          border: Border(bottom: BorderSide(color: theme.dividerColor)),
+        height:
+            BsAppTheme.headerHeight,
+
+        padding:
+            const EdgeInsets.symmetric(
+          horizontal: 10,
         ),
+
+        decoration:
+            BoxDecoration(
+          border: Border(
+            bottom: BorderSide(
+              color:
+                  theme.dividerColor,
+            ),
+          ),
+        ),
+
         child: Row(
           children: [
             IconButton(
-              tooltip: 'Expand or collapse menu',
-              icon: const Icon(Icons.menu, size: 22),
-              onPressed: () =>
-                  ref.read(bsShellStateProvider.notifier).toggleSideMenu(),
+              tooltip:
+                  'Expand or collapse menu',
+
+              icon:
+                  const Icon(
+                Icons.menu,
+                size: 22,
+              ),
+
+              onPressed: () {
+                ref
+                    .read(
+                      bsShellStateProvider
+                          .notifier,
+                    )
+                    .toggleSideMenu();
+              },
             ),
-            const SizedBox(width: 6),
+
+            const SizedBox(
+              width: 6,
+            ),
+
             const Expanded(
               child: Align(
-                alignment: Alignment.centerLeft,
-                child: BsCompanyIdentitySelector(),
+                alignment:
+                    Alignment.centerLeft,
+
+                child:
+                    BsLegalEntitySelector(),
               ),
             ),
-            const SizedBox(width: 8),
+
+            const SizedBox(
+              width: 8,
+            ),
+
             const BsNotificationButton(),
-            const SizedBox(width: 4),
+
+            const SizedBox(
+              width: 4,
+            ),
+
             const BsHelpButton(),
-            const SizedBox(width: 4),
+
+            const SizedBox(
+              width: 4,
+            ),
+
             const BsThemeSwitcher(),
-            const SizedBox(width: 8),
+
+            const SizedBox(
+              width: 8,
+            ),
+
             const BsUserMenu(),
           ],
         ),

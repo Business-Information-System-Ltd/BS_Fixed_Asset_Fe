@@ -35,22 +35,40 @@ class BsPlutoGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+
     return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(8),
-        child: PlutoGrid(
-          columns: columns,
-          rows: rows,
-          mode: mode,
-          onSelected: onSelected,
-          configuration: const PlutoGridConfiguration(
-            style: PlutoGridStyleConfig(
-              gridBorderColor: Color(0xFFE5E7EB),
-              activatedColor: Color(0xFFEFF6FF),
-            ),
+    color: colorScheme.surface,
+    child: Padding(
+      padding: const EdgeInsets.all(8),
+      child: PlutoGrid(
+        columns: columns,
+        rows: rows,
+        mode: mode,
+        onSelected: onSelected,
+        configuration: PlutoGridConfiguration(
+          style: PlutoGridStyleConfig(
+            gridBackgroundColor: colorScheme.surface,
+            rowColor: colorScheme.surface,
+            activatedColor: colorScheme.surfaceContainerHighest,
+            gridBorderColor: colorScheme.outlineVariant,
+            borderColor: colorScheme.outlineVariant,
+            columnTextStyle: TextStyle(
+                color: colorScheme.onSurface,
+                fontSize: 14,
+                fontWeight: FontWeight.w600,
+              ),
+
+            
+              cellTextStyle: TextStyle(
+                color: colorScheme.onSurface,
+                fontSize: 14,
+              ),
           ),
+          
         ),
       ),
-    );
+    ),
+  );
   }
 }

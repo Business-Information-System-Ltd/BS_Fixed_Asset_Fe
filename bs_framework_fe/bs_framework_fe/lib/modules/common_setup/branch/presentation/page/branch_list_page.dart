@@ -30,6 +30,7 @@ import '../../../../../shared/navigation/bs_breadcrumb_item.dart';
 import '../../../../../shared/status/bs_status_badge.dart';
 import 'dart:html' as html;
 import '../controller/branch_list_controller.dart';
+import '../../../../../core/legal_entity/bs_current_legal_entity_provider.dart';
 
 class BranchListPage extends ConsumerStatefulWidget {
   const BranchListPage({super.key});
@@ -45,11 +46,15 @@ class _BranchListPageState extends ConsumerState<BranchListPage> {
 
   String? _selectedStatus;
   bool _isDownloading = false;
+  int? _lastLegalEntityId;
 
   @override
   void dispose() {
     _searchController.dispose();
     super.dispose();
+    Future.microtask(() {
+      ref.read(branchListControllerProvider.notifier).refresh();
+    });
   }
 
   List<String> _getBranchTypeOptions(List<dynamic> branches) {
@@ -97,8 +102,6 @@ class _BranchListPageState extends ConsumerState<BranchListPage> {
         );
   }
 
- 
-
   Future<void> _onStatusChanged(String? value) async {
     setState(() {
       _selectedStatus = value;
@@ -132,116 +135,102 @@ class _BranchListPageState extends ConsumerState<BranchListPage> {
 
     await _search();
   }
-  Future<void> _savePdfFile(
-  List<int> bytes, {
-  required String fileName,
-}) async {
-  final blob = html.Blob(
-    [bytes],
-    'application/pdf',
-  );
 
-  final url = html.Url.createObjectUrlFromBlob(
-    blob,
-  );
+  Future<void> _savePdfFile(List<int> bytes, {required String fileName}) async {
+    final blob = html.Blob([bytes], 'application/pdf');
 
- html.AnchorElement(
-    href: url,
-  )
-    ..setAttribute(
-      'download',
-      fileName,
-    )
-    ..click();
+    final url = html.Url.createObjectUrlFromBlob(blob);
 
-  html.Url.revokeObjectUrl(url);
-}
+    html.AnchorElement(href: url)
+      ..setAttribute('download', fileName)
+      ..click();
 
- Future<void> _downloadBranches() async {
-  if (_isDownloading) {
-    return;
+    html.Url.revokeObjectUrl(url);
   }
 
-  setState(() {
-    _isDownloading = true;
-  });
-
-  try {
-    final exportService =
-        ref.read(branchExportServiceProvider);
-
-    final status = _statusToApiValue(
-      _selectedStatus,
-    );
-
-    final search = _searchController.text.trim();
-
-    debugPrint(
-      'BRANCH PDF DOWNLOAD',
-    );
-
-    debugPrint(
-      'branch_type: $_selectedBranchType',
-    );
-
-    debugPrint(
-      'is_active: $status',
-    );
-
-    debugPrint(
-      'search: $search',
-    );
-
-    final bytes = await exportService.downloadPdf(
-      branchType: _selectedBranchType,
-      status: status,
-      search: search,
-    );
-
-    await _savePdfFile(
-      bytes,
-      fileName: 'branch_list.pdf',
-    );
-
-    if (!mounted) {
+  Future<void> _downloadBranches() async {
+    if (_isDownloading) {
       return;
     }
 
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text(
-          'Branch PDF downloaded successfully.',
-        ),
-      ),
-    );
-  } catch (error) {
-    debugPrint(
-      'BRANCH PDF DOWNLOAD ERROR: $error',
-    );
+    setState(() {
+      _isDownloading = true;
+    });
 
-    if (!mounted) {
-      return;
-    }
+    try {
+      final currentLegalEntity = ref.read(bsCurrentLegalEntityProvider);
 
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(
-          'Failed to download branch PDF: $error',
-        ),
-      ),
-    );
-  } finally {
-    if (mounted) {
-      setState(() {
-        _isDownloading = false;
-      });
+      if (currentLegalEntity == null) {
+        if (!mounted) {
+          return;
+        }
+
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Please select a Legal Entity first.')),
+        );
+
+        return;
+      }
+      final exportService = ref.read(branchExportServiceProvider);
+
+      final status = _statusToApiValue(_selectedStatus);
+
+      final search = _searchController.text.trim();
+
+      debugPrint('BRANCH PDF DOWNLOAD');
+      debugPrint('legal_entity: ${currentLegalEntity.id}');
+
+      debugPrint(
+        'legal_entity_name: '
+        '${currentLegalEntity.legalEntityName}',
+      );
+
+      debugPrint('branch_type: $_selectedBranchType');
+
+      debugPrint('is_active: $status');
+
+      debugPrint('search: $search');
+
+      final bytes = await exportService.downloadPdf(
+        legalEntityId: currentLegalEntity.id,
+        branchType: _selectedBranchType,
+        status: status,
+        search: search,
+      );
+
+      await _savePdfFile(bytes, fileName: 'branch_list.pdf');
+
+      if (!mounted) {
+        return;
+      }
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Branch PDF downloaded successfully.')),
+      );
+    } catch (error) {
+      debugPrint('BRANCH PDF DOWNLOAD ERROR: $error');
+
+      if (!mounted) {
+        return;
+      }
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Failed to download branch PDF: $error')),
+      );
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isDownloading = false;
+        });
+      }
     }
   }
-}
 
   @override
   Widget build(BuildContext context) {
+    final legalEntity = ref.watch(bsCurrentLegalEntityProvider);
     final branches = ref.watch(branchListControllerProvider);
+    _lastLegalEntityId = legalEntity?.id;
 
     return BsPage(
       title: 'Branches',
@@ -366,35 +355,28 @@ class _BranchListPageState extends ConsumerState<BranchListPage> {
               enableEditingMode: false,
 
               renderer: (rendererContext) {
-  final rawValue =
-      rendererContext.cell.value;
+                final rawValue = rendererContext.cell.value;
 
-  final bool isActive =
-      rawValue == true;
+                final bool isActive = rawValue == true;
 
-  final id =
-      rendererContext.row.cells['id']?.value;
+                final id = rendererContext.row.cells['id']?.value;
 
-  final branchId = id is int
-      ? id
-      : int.tryParse(
-          id?.toString() ?? '',
-        );
+                final branchId = id is int
+                    ? id
+                    : int.tryParse(id?.toString() ?? '');
 
-  return Transform.scale(
-    scale: 0.70,
-    child: BsStatusSwitch(
-      value: isActive,
-      onChanged: branchId == null
-          ? null
-          : (bool newValue) async {
-              debugPrint(
-                'Branch $branchId status: $newValue',
-              );
-            },
-    ),
-  );
-},
+                return Transform.scale(
+                  scale: 0.70,
+                  child: BsStatusSwitch(
+                    value: isActive,
+                    onChanged: branchId == null
+                        ? null
+                        : (bool newValue) async {
+                            debugPrint('Branch $branchId status: $newValue');
+                          },
+                  ),
+                );
+              },
             ),
 
             PlutoColumn(
@@ -493,7 +475,6 @@ class _BranchListPageState extends ConsumerState<BranchListPage> {
                   // ),
 
                   // const SizedBox(width: 12),
-
                   SizedBox(
                     width: 180,
 
@@ -555,10 +536,10 @@ class _BranchListPageState extends ConsumerState<BranchListPage> {
 
                   const SizedBox(width: 12),
 
-                 BsDownloadButton(
-  onPressed: _downloadBranches,
-  isLoading: _isDownloading,
-),
+                  BsDownloadButton(
+                    onPressed: _downloadBranches,
+                    isLoading: _isDownloading,
+                  ),
                 ],
               ),
 
