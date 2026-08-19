@@ -126,6 +126,20 @@ class BsAppRoutes {
               path: '/common/branches',
               builder: (context, state) => const BranchListPage(),
             ),
+            GoRoute(
+              path: '/common/branches/:id',
+              builder: (context, state) {
+                final id = int.tryParse(state.pathParameters['id'] ?? '');
+
+                if (id == null) {
+                  return const Scaffold(
+                    body: Center(child: Text('Invalid branch ID')),
+                  );
+                }
+
+                return BranchFormPage(branchId: id);
+              },
+            ),
             // GoRoute(
             //   path: '/common/branches/:id',
             //   builder: (context, state) {

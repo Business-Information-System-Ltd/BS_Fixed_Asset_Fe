@@ -59,6 +59,12 @@ class BranchRepository {
     required bool isHeadOffice,
     required bool isBankBranch,
     required bool isActive,
+    required bool isCostCenter,
+    required bool isProfitCenter,
+    required bool isInventoryStorable,
+    required bool isAssetAssignable,
+    DateTime? effectiveFrom,
+    DateTime? effectiveTo,
  
   }) async {
     final dto =
@@ -81,6 +87,22 @@ class BranchRepository {
           isHeadOffice,
       isBankBranch:
           isBankBranch,
+          isCostCenter:
+          isCostCenter,
+
+      isProfitCenter:
+          isProfitCenter,
+
+      isInventoryStorable:
+          isInventoryStorable,
+
+      isAssetAssignable:
+          isAssetAssignable,
+          effectiveFrom:
+          effectiveFrom,
+
+      effectiveTo:
+          effectiveTo,
       isActive:
           isActive,
     );
@@ -106,6 +128,12 @@ Future<Branch> updateBranch({
     required bool isHeadOffice,
     required bool isBankBranch,
     required bool isActive,
+    required bool isCostCenter,
+    required bool isProfitCenter,
+    required bool isInventoryStorable,
+    required bool isAssetAssignable,
+    DateTime? effectiveFrom,
+    DateTime? effectiveTo,
   
   }) async {
     final dto =
@@ -128,8 +156,24 @@ Future<Branch> updateBranch({
           isHeadOffice,
       isBankBranch:
           isBankBranch,
+          isCostCenter:
+          isCostCenter,
+
+      isProfitCenter:
+          isProfitCenter,
+
+      isInventoryStorable:
+          isInventoryStorable,
+
+      isAssetAssignable:
+          isAssetAssignable,
       isActive:
           isActive,
+          effectiveFrom:
+          effectiveFrom,
+
+      effectiveTo:
+          effectiveTo,
         
           
     );

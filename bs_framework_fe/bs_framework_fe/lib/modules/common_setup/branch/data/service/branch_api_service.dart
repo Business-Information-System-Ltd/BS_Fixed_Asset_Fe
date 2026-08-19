@@ -94,26 +94,54 @@ Future<List<BranchDto>> getBranches({
   Future<BranchDto> createBranch(
     BranchCreateRequestDto dto,
   ) async {
-    final response = await _crud.create(
+    debugPrint(
+      'BRANCH CREATE REQUEST: '
+      '${dto.toJson()}',
+    );
+
+    final response =
+        await _crud.create(
       dto.toJson(),
     );
 
-    return BranchDto.fromJson(response);
+    debugPrint(
+      'BRANCH CREATE RESPONSE: '
+      '$response',
+    );
+
+    return BranchDto.fromJson(
+      response,
+    );
   }
 
   Future<BranchDto> updateBranch(
     int id,
     BranchUpdateRequestDto dto,
   ) async {
-    final response = await _crud.update(
+    debugPrint(
+      'BRANCH UPDATE REQUEST: '
+      '${dto.toJson()}',
+    );
+
+    final response =
+        await _crud.update(
       id,
       dto.toJson(),
     );
 
-    return BranchDto.fromJson(response);
+    debugPrint(
+      'BRANCH UPDATE RESPONSE: '
+      '$response',
+    );
+
+    return BranchDto.fromJson(
+      response,
+    );
   }
 
-  Future<void> deleteBranch(int id) {
+  Future<void> deleteBranch(
+    int id,
+  ) {
     return _crud.delete(id);
   }
 

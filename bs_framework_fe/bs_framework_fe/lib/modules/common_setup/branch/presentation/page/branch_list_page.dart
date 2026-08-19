@@ -49,12 +49,22 @@ class _BranchListPageState extends ConsumerState<BranchListPage> {
   int? _lastLegalEntityId;
 
   @override
+  void initState() {
+    super.initState();
+
+    Future.microtask(() {
+      if (!mounted) {
+        return;
+      }
+
+      ref.read(branchListControllerProvider.notifier).refresh();
+    });
+  }
+
+  @override
   void dispose() {
     _searchController.dispose();
     super.dispose();
-    Future.microtask(() {
-      ref.read(branchListControllerProvider.notifier).refresh();
-    });
   }
 
   List<String> _getBranchTypeOptions(List<dynamic> branches) {
@@ -395,6 +405,20 @@ class _BranchListPageState extends ConsumerState<BranchListPage> {
                   children: [
                     TextButton(
                       onPressed: () {
+                        final branchId = id is int
+                            ? id
+                            : int.tryParse(id?.toString() ?? '');
+
+                        if (branchId == null) {
+                          return;
+                        }
+
+                        context.go('/common/branches/$branchId');
+                      },
+                      child: const Text('Edit'),
+                    ),
+                    TextButton(
+                      onPressed: () {
                         debugPrint('VIEW BRANCH: $id');
 
                         // Action will be added later.
@@ -402,14 +426,7 @@ class _BranchListPageState extends ConsumerState<BranchListPage> {
                       child: const Text('View'),
                     ),
 
-                    TextButton(
-                      onPressed: () {
-                        debugPrint('EDIT BRANCH: $id');
-
-                        // Action will be added later.
-                      },
-                      child: const Text('Edit'),
-                    ),
+                    
                   ],
                 );
               },

@@ -121,6 +121,12 @@ class BranchDto {
     required this.isHeadOffice,
     required this.isBankBranch,
     required this.isActive,
+    required this.isCostCenter,
+    required this.isProfitCenter,
+    required this.isInventoryStorable,
+    required this.isAssetAssignable,
+    this.effectiveFrom,
+    this.effectiveTo,
     this.createdAt,
     this.updatedAt,
   });
@@ -142,6 +148,12 @@ class BranchDto {
   final bool isHeadOffice;
   final bool isBankBranch;
   final bool isActive;
+  final bool isCostCenter;
+  final bool isProfitCenter;
+  final bool isInventoryStorable;
+  final bool isAssetAssignable;
+  final DateTime? effectiveFrom;
+  final DateTime? effectiveTo;
 
   final DateTime? createdAt;
   final DateTime? updatedAt;
@@ -170,7 +182,30 @@ class BranchDto {
 
     return false;
   }
+static int _parseInt(dynamic value) {
+    if (value is int) {
+      return value;
+    }
 
+    return int.tryParse(
+          value?.toString() ?? '',
+        ) ??
+        0;
+  }
+
+  static DateTime? _parseDate(dynamic value) {
+    if (value == null) {
+      return null;
+    }
+
+    final text = value.toString().trim();
+
+    if (text.isEmpty) {
+      return null;
+    }
+
+    return DateTime.tryParse(text);
+  }
   factory BranchDto.fromJson(
     Map<String, dynamic> json,
   ) {
@@ -182,13 +217,17 @@ class BranchDto {
               ) ??
               0,
 
-      organizationUnit:
-          json['organization_unit'] is int
-              ? json['organization_unit'] as int
-              : int.tryParse(
-                    '${json['organization_unit']}',
-                  ) ??
-                  0,
+      // organizationUnit:
+      //     json['organization_unit'] is int
+      //         ? json['organization_unit'] as int
+      //         : int.tryParse(
+      //               '${json['organization_unit']}',
+      //             ) ??
+      //             0,
+      organizationUnit: _parseInt(
+        json['organization_unit'],
+      ),
+
 
       branchCode:
           json['branch_code']?.toString() ?? '',
@@ -227,7 +266,28 @@ class BranchDto {
       isActive: _parseBool(
         json['is_active'],
       ),
+      isCostCenter: _parseBool(
+        json['is_cost_center'],
+      ),
 
+      isProfitCenter: _parseBool(
+        json['is_profit_center'],
+      ),
+
+      isInventoryStorable: _parseBool(
+        json['is_inventory_storable'],
+      ),
+
+      isAssetAssignable: _parseBool(
+        json['is_asset_assignable'],
+      ),
+      effectiveFrom: _parseDate(
+        json['effective_from'],
+      ),
+
+      effectiveTo: _parseDate(
+        json['effective_to'],
+      ),
       createdAt:
           json['created_at'] != null
               ? DateTime.tryParse(

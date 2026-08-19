@@ -30,6 +30,12 @@ class BranchCreateRequestDto {
     required this.isHeadOffice,
     required this.isBankBranch,
     required this.isActive,
+    required this.isCostCenter,
+    required this.isProfitCenter,
+    required this.isInventoryStorable,
+    required this.isAssetAssignable,
+    this.effectiveFrom,
+    this.effectiveTo,
     
   });
 
@@ -47,6 +53,24 @@ class BranchCreateRequestDto {
   final bool isHeadOffice;
   final bool isBankBranch;
   final bool isActive;
+  final bool isCostCenter;
+  final bool isProfitCenter;
+  final bool isInventoryStorable;
+  final bool isAssetAssignable;
+  final DateTime? effectiveFrom;
+  final DateTime? effectiveTo;
+
+  String? _dateOnly(DateTime? value) {
+    if (value == null) {
+      return null;
+    }
+
+    final year = value.year.toString().padLeft(4, '0');
+    final month = value.month.toString().padLeft(2, '0');
+    final day = value.day.toString().padLeft(2, '0');
+
+    return '$year-$month-$day';
+  }
 
   Map<String, dynamic> toJson() {
     return {
@@ -60,6 +84,12 @@ class BranchCreateRequestDto {
       'is_head_office': isHeadOffice,
       'is_bank_branch': isBankBranch,
       'is_active': isActive,
+      'is_cost_center': isCostCenter,
+      'is_profit_center': isProfitCenter,
+      'is_inventory_storable': isInventoryStorable,
+      'is_asset_assignable': isAssetAssignable,
+      'effective_from': _dateOnly(effectiveFrom),
+      'effective_to': _dateOnly(effectiveTo),
     };
   }
 }

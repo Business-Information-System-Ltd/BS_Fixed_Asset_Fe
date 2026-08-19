@@ -349,6 +349,7 @@ class _BranchFormPageState extends ConsumerState<BranchFormPage> {
           );
 
       // context.go('/common/branches/${saved.id}');
+      
       context.go('/common/branches/');
     } else if (context.mounted) {
       ref

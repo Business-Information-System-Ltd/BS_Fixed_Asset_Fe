@@ -36,6 +36,22 @@ class BranchMapper {
       isHeadOffice: dto.isHeadOffice,
       isBankBranch: dto.isBankBranch,
       isActive: dto.isActive,
+      isCostCenter:
+          dto.isCostCenter,
+
+      isProfitCenter:
+          dto.isProfitCenter,
+
+      isInventoryStorable:
+          dto.isInventoryStorable,
+
+      isAssetAssignable:
+          dto.isAssetAssignable,
+          effectiveFrom:
+          dto.effectiveFrom,
+
+      effectiveTo:
+          dto.effectiveTo,
       createdAt: dto.createdAt,
       updatedAt: dto.updatedAt,
     );
