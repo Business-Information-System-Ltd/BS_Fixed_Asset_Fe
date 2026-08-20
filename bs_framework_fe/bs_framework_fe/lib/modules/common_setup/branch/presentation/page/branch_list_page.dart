@@ -254,7 +254,7 @@ class _BranchListPageState extends ConsumerState<BranchListPage> {
       ),
 
       header: BsPageHeader(
-        title: 'Branch Master',
+        title: 'Branch Master List',
 
         actions: [
           BsStatusBadge(
@@ -413,14 +413,13 @@ class _BranchListPageState extends ConsumerState<BranchListPage> {
                           return;
                         }
 
-                        context.go('/common/branches/$branchId');
+                        context.go('/common/branches/$branchId/edit');
                       },
                       child: const Text('Edit'),
                     ),
                     TextButton(
                       onPressed: () {
-                        debugPrint('VIEW BRANCH: $id');
-
+                        context.go('/common/branches/$id');
                         // Action will be added later.
                       },
                       child: const Text('View'),

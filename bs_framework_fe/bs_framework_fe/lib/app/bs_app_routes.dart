@@ -26,6 +26,7 @@ import '../features/suppliers/presentation/screens/supplier_form_screen.dart';
 import '../modules/common_setup/branch/presentation/page/branch_form_page.dart';
 import '../modules/common_setup/branch/presentation/page/branch_list_page.dart';
 // import '../modules/common_setup/branch/presentation/page/branch_view_page.dart';
+import '../modules/common_setup/branch/presentation/page/branch_view_page.dart';
 import '../modules/common_setup/currency/presentation/page/currency_form_page.dart';
 import '../modules/common_setup/currency/presentation/page/currency_list_page.dart';
 import '../modules/common_setup/department/presentation/page/department_form_page.dart';
@@ -143,32 +144,25 @@ class BsAppRoutes {
                   );
                 }
 
+                return BranchViewPage(branchId: id);
+              },
+            ),
+
+            GoRoute(
+              path: '/common/branches/:id/edit',
+              builder: (context, state) {
+                final id = int.tryParse(state.pathParameters['id'] ?? '');
+
+                if (id == null) {
+                  return const Scaffold(
+                    body: Center(child: Text('Invalid branch ID')),
+                  );
+                }
+
                 return BranchFormPage(branchId: id);
               },
             ),
-            // GoRoute(
-            //   path: '/common/branches/:id',
-            //   builder: (context, state) {
-            //     final id = int.tryParse(state.pathParameters['id'] ?? '');
 
-            //     if (id == null) {
-            //       return const SizedBox.shrink();
-            //     }
-
-            //     return BranchViewPage(branchId: id);
-            //   },
-            // ),
-            GoRoute(
-              name: BsRouteNames.branchForm,
-              path: '/common/branches/new',
-              builder: (context, state) => const BranchFormPage(),
-            ),
-            // GoRoute(
-            //   path: '/common/branches/:id',
-            //   builder: (context, state) => BranchFormPage(
-            //     branchId: int.tryParse(state.pathParameters['id'] ?? ''),
-            //   ),
-            // ),
             GoRoute(
               name: BsRouteNames.departmentList,
               path: '/common/departments',

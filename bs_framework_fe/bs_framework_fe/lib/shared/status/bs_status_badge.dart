@@ -42,8 +42,11 @@ class BsStatusBadge extends StatelessWidget {
 
     return Chip(
       label: Text(text),
-      visualDensity: VisualDensity.compact,
-      backgroundColor: color.withValues(alpha: 0.12),
+      visualDensity: const VisualDensity(horizontal: -3, vertical: -3),
+      materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 0),
+      // visualDensity: VisualDensity.compact,
+      backgroundColor: color.withValues(alpha: 0.10),
       side: BorderSide(color: color.withValues(alpha: 0.35)),
       labelStyle: TextStyle(color: color.shade700, fontWeight: FontWeight.w600),
     );
