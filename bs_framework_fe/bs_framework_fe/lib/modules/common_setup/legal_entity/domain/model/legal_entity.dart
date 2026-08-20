@@ -68,6 +68,6 @@ class LegalEntity {
       return legalEntityCode;
     }
 
-    return '$legalEntityCode - $legalEntityName';
+    return '$legalEntityName';
   }
 }

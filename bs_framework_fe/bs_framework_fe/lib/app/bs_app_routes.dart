@@ -127,6 +127,12 @@ class BsAppRoutes {
               builder: (context, state) => const BranchListPage(),
             ),
             GoRoute(
+              path: '/common/branches/new',
+              builder: (context, state) {
+                return const BranchFormPage();
+              },
+            ),
+            GoRoute(
               path: '/common/branches/:id',
               builder: (context, state) {
                 final id = int.tryParse(state.pathParameters['id'] ?? '');
