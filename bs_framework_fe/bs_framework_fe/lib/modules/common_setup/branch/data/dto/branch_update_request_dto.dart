@@ -17,24 +17,30 @@
 ===============================================================================
 */
 
+
 class BranchUpdateRequestDto {
   const BranchUpdateRequestDto({
     required this.legalEntity,
     required this.branchCode,
     required this.branchName,
     required this.branchType,
-    this.branchManagerId,
-    this.regionCode,
-    this.zoneCode,
+
+    this.region,
+    this.zone,
+    this.address,
+
+    this.latitude,
+    this.longitude,
+
     required this.isHeadOffice,
     required this.isBankBranch,
-    required this.isActive,
-    required this.isCostCenter,
+     required this.isCostCenter,
     required this.isProfitCenter,
-    required this.isInventoryStorable,
+     required this.isInventoryStorable,
     required this.isAssetAssignable,
-    this.effectiveFrom,
-    this.effectiveTo,
+     required this.effectiveFrom,
+    required this.effectiveTo,
+    required this.isActive,
   });
 
   final int legalEntity;
@@ -43,51 +49,41 @@ class BranchUpdateRequestDto {
   final String branchName;
   final String branchType;
 
-  final String? branchManagerId;
+  final int? region;
+  final int? zone;
+  final int? address;
 
-  final String? regionCode;
-  final String? zoneCode;
+  final double? latitude;
+  final double? longitude;
 
   final bool isHeadOffice;
   final bool isBankBranch;
-  final bool isActive;
   final bool isCostCenter;
   final bool isProfitCenter;
-  final bool isInventoryStorable;
   final bool isAssetAssignable;
+  final bool isInventoryStorable;
   final DateTime? effectiveFrom;
   final DateTime? effectiveTo;
-
-  String? _dateOnly(DateTime? value) {
-    if (value == null) {
-      return null;
-    }
-
-    final year = value.year.toString().padLeft(4, '0');
-    final month = value.month.toString().padLeft(2, '0');
-    final day = value.day.toString().padLeft(2, '0');
-
-    return '$year-$month-$day';
-  }
+  final bool isActive;
 
   Map<String, dynamic> toJson() {
     return {
       'legal_entity': legalEntity,
+
       'branch_code': branchCode,
       'branch_name': branchName,
       'branch_type': branchType,
-      'branch_manager_id': branchManagerId,
-      'region_code': regionCode,
-      'zone_code': zoneCode,
+
+      'region': region,
+      'zone': zone,
+      'address': address,
+
+      'latitude': latitude,
+      'longitude': longitude,
+
       'is_head_office': isHeadOffice,
       'is_bank_branch': isBankBranch,
       'is_active': isActive,
-      'is_cost_center': isCostCenter,
-      'is_profit_center': isProfitCenter,
-      'is_inventory_storable': isInventoryStorable,
-      'is_asset_assignable': isAssetAssignable,
-      'effective_from': _dateOnly(effectiveFrom),
-      'effective_to': _dateOnly(effectiveTo),
     };
   }
 }

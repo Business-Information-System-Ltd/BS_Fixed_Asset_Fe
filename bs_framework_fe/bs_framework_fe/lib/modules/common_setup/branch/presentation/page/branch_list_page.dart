@@ -331,14 +331,14 @@ class _BranchListPageState extends ConsumerState<BranchListPage> {
 
             PlutoColumn(
               title: 'Region',
-              field: 'regionCode',
+              field: 'region',
               type: PlutoColumnType.text(),
               width: 140,
             ),
 
             PlutoColumn(
               title: 'Zone',
-              field: 'zoneCode',
+              field: 'zone',
               type: PlutoColumnType.text(),
               width: 160,
             ),
@@ -424,8 +424,6 @@ class _BranchListPageState extends ConsumerState<BranchListPage> {
                       },
                       child: const Text('View'),
                     ),
-
-                    
                   ],
                 );
               },
@@ -443,10 +441,11 @@ class _BranchListPageState extends ConsumerState<BranchListPage> {
 
                 'branchType': PlutoCell(value: branch.branchType),
 
-                'regionCode': PlutoCell(value: branch.regionCode ?? ''),
+                'region': PlutoCell(
+                  value: branch.regionDetail?.regionName ?? '',
+                ),
 
-                'zoneCode': PlutoCell(value: branch.zoneCode ?? ''),
-
+                'zone': PlutoCell(value: branch.zoneDetail?.zoneName ?? ''),
                 'isHeadOffice': PlutoCell(
                   value: branch.isHeadOffice == true ? 'Yes' : 'No',
                 ),

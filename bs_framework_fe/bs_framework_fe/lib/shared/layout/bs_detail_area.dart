@@ -150,7 +150,7 @@ class BsAccordionDetailArea extends StatelessWidget {
 }
 
 class BsDetailSection extends StatefulWidget {
-  const    BsDetailSection({
+  const BsDetailSection({
     super.key,
     required this.title,
     required this.child,
@@ -168,67 +168,154 @@ class BsDetailSection extends StatefulWidget {
   final bool initiallyExpanded;
 
   @override
-  State<BsDetailSection> createState() => _BsDetailSectionState();
+  State<BsDetailSection> createState() =>
+      _BsDetailSectionState();
 }
 
-class _BsDetailSectionState extends State<BsDetailSection> {
-  late bool _expanded = widget.initiallyExpanded;
+class _BsDetailSectionState
+    extends State<BsDetailSection> {
+
+  late bool _expanded =
+      widget.initiallyExpanded;
 
   @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+  Widget build(
+    BuildContext context,
+  ) {
+    final theme =
+        Theme.of(context);
 
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: theme.colorScheme.surface,
-        border: Border.all(color: theme.colorScheme.outlineVariant),
-        borderRadius: BorderRadius.circular(BsAppTheme.sectionRadius),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(10),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            InkWell(
-              borderRadius: BorderRadius.circular(BsAppTheme.radius),
-              onTap: () => setState(() => _expanded = !_expanded),
-              child: Row(
-                children: [
-                  if (widget.icon != null) ...[
-                    Icon(
-                      widget.icon,
-                      size: 18,
-                      color: theme.colorScheme.primary,
-                    ),
-                    const SizedBox(width: 8),
-                  ],
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(widget.title, style: theme.textTheme.titleSmall),
-                        if (widget.subtitle != null)
-                          Text(
-                            widget.subtitle!,
-                            style: theme.textTheme.bodySmall,
-                          ),
-                      ],
-                    ),
-                  ),
-                  if (widget.actions.isNotEmpty)
-                    Wrap(spacing: 6, children: widget.actions),
-                  Icon(_expanded ? Icons.expand_less : Icons.expand_more),
-                ],
-              ),
+    return LayoutBuilder(
+      builder: (
+        context,
+        constraints,
+      ) {
+        final hasBoundedHeight =
+            constraints.hasBoundedHeight;
+
+        return DecoratedBox(
+          decoration: BoxDecoration(
+            color:
+                theme.colorScheme.surface,
+
+            border: Border.all(
+              color:
+                  theme.colorScheme
+                      .outlineVariant,
             ),
-            if (_expanded) ...[const SizedBox(height: 8), widget.child],
-          ],
-        ),
-      ),
+
+            borderRadius:
+                BorderRadius.circular(
+              BsAppTheme.sectionRadius,
+            ),
+          ),
+
+          child: Padding(
+            padding:
+                const EdgeInsets.all(10),
+
+            child: Column(
+              crossAxisAlignment:
+                  CrossAxisAlignment.stretch,
+
+              children: [
+
+                InkWell(
+                  borderRadius:
+                      BorderRadius.circular(
+                    BsAppTheme.radius,
+                  ),
+
+                  onTap: () {
+                    setState(
+                      () => _expanded =
+                          !_expanded,
+                    );
+                  },
+
+                  child: Row(
+                    children: [
+
+                      if (widget.icon != null) ...[
+                        Icon(
+                          widget.icon,
+                          size: 18,
+                          color:
+                              theme.colorScheme
+                                  .primary,
+                        ),
+
+                        const SizedBox(
+                          width: 8,
+                        ),
+                      ],
+
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment:
+                              CrossAxisAlignment
+                                  .start,
+
+                          children: [
+
+                            Text(
+                              widget.title,
+                              style:
+                                  theme.textTheme
+                                      .titleSmall,
+                            ),
+
+                            if (widget.subtitle != null)
+                              Text(
+                                widget.subtitle!,
+                                style:
+                                    theme.textTheme
+                                        .bodySmall,
+                              ),
+                          ],
+                        ),
+                      ),
+
+                      if (widget.actions.isNotEmpty)
+                        Wrap(
+                          spacing: 6,
+                          children:
+                              widget.actions,
+                        ),
+
+                      Icon(
+                        _expanded
+                            ? Icons.expand_less
+                            : Icons.expand_more,
+                      ),
+                    ],
+                  ),
+                ),
+
+                if (_expanded) ...[
+                  const SizedBox(
+                    height: 8,
+                  ),
+
+                  if (hasBoundedHeight)
+                    Expanded(
+                      child:
+                          SingleChildScrollView(
+                        child:
+                            widget.child,
+                      ),
+                    )
+                  else
+                    widget.child,
+                ],
+              ],
+            ),
+          ),
+        );
+      },
     );
   }
 }
-
 class BsDetailGridSection extends StatelessWidget {
   const BsDetailGridSection({
     super.key,

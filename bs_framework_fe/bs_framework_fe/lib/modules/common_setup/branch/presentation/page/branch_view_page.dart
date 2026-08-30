@@ -17,7 +17,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../../core/legal_entity/bs_current_legal_entity_provider.dart';
 
-import '../../../../../shared/buttons/bs_action_button.dart';
+// import '../../../../../shared/buttons/bs_action_button.dart';
 import '../../../../../shared/feedback/bs_error_state.dart';
 import '../../../../../shared/feedback/bs_loading_overlay.dart';
 import '../../../../../shared/layout/bs_detail_area.dart';
@@ -51,7 +51,6 @@ class BranchViewPage extends ConsumerWidget {
           BsBreadcrumbItem(label: 'View'),
         ],
       ),
-      
 
       header: BsPageHeader(
         title: 'Branch Detail View',
@@ -102,6 +101,9 @@ class BranchViewPage extends ConsumerWidget {
               _buildResponsibilities(context, branch),
 
               const SizedBox(height: 12),
+              _buildAddress(context, branch),
+
+              const SizedBox(height: 12),
 
               _buildStatus(context, branch),
             ],
@@ -150,21 +152,74 @@ class BranchViewPage extends ConsumerWidget {
       title: 'LOCATION',
       icon: Icons.location_on_outlined,
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(
-        12,
-        4,
-        12,
-        8,
-      ),
+        padding: const EdgeInsets.fromLTRB(12, 4, 12, 8),
         child: BsFormRow(
           fieldWidth: 300,
           maxColumns: 2,
           spacing: 30,
           runSpacing: 20,
           children: [
-            _DetailItem(label: 'Region', value: branch.regionCode),
-        
-            _DetailItem(label: 'Zone', value: branch.zoneCode),
+            _DetailItem(
+              label: 'Region',
+              value: branch.regionDetail?.regionName,
+            ),
+
+            _DetailItem(label: 'Zone', value: branch.zoneDetail?.zoneCode),
+            _DetailItem(label: 'Latitude', value: branch.latitude?.toString()),
+
+            _DetailItem(
+              label: 'Longitude',
+              value: branch.longitude?.toString(),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildAddress(BuildContext context, Branch branch) {
+    return BsDetailSection(
+      title: 'ADDRESS',
+      icon: Icons.home_outlined,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(12, 4, 12, 8),
+        child: BsFormRow(
+          fieldWidth: 300,
+          maxColumns: 3,
+          spacing: 30,
+          runSpacing: 20,
+          children: [
+            _DetailItem(
+              label: 'Address Line 1',
+              value: branch.addressDetail?.addressLine1,
+            ),
+
+            _DetailItem(
+              label: 'Address Line 2',
+              value: branch.addressDetail?.addressLine2,
+            ),
+
+            _DetailItem(
+              label: 'Township',
+              value: branch.addressDetail?.township,
+            ),
+
+            _DetailItem(label: 'City', value: branch.addressDetail?.city),
+
+            _DetailItem(
+              label: 'Region',
+              value: branch.addressDetail?.regionDetail?.regionName,
+            ),
+
+            _DetailItem(
+              label: 'Zone',
+              value: branch.addressDetail?.zoneDetail?.zoneName,
+            ),
+
+            _DetailItem(
+              label: 'Postal Code',
+              value: branch.addressDetail?.postalCode,
+            ),
           ],
         ),
       ),
@@ -176,12 +231,7 @@ class BranchViewPage extends ConsumerWidget {
       title: 'RESPONSIBILITIES',
       icon: Icons.verified_outlined,
       child: Padding(
-      padding: const EdgeInsets.fromLTRB(
-        12,
-        4,
-        12,
-        8,
-      ),
+        padding: const EdgeInsets.fromLTRB(12, 4, 12, 8),
         child: Wrap(
           spacing: 25,
           runSpacing: 10,
@@ -190,27 +240,27 @@ class BranchViewPage extends ConsumerWidget {
               label: 'Cost Center',
               enabled: branch.isCostCenter,
             ),
-        
+
             _ResponsibilityItem(
               label: 'Profit Center',
               enabled: branch.isProfitCenter,
             ),
-        
+
             _ResponsibilityItem(
               label: 'Inventory Storable',
               enabled: branch.isInventoryStorable,
             ),
-        
+
             _ResponsibilityItem(
               label: 'Asset Assignable',
               enabled: branch.isAssetAssignable,
             ),
-        
+
             _ResponsibilityItem(
               label: 'Head Office',
               enabled: branch.isHeadOffice,
             ),
-        
+
             _ResponsibilityItem(
               label: 'Bank Branch',
               enabled: branch.isBankBranch,
@@ -226,12 +276,7 @@ class BranchViewPage extends ConsumerWidget {
       title: 'STATUS',
       icon: Icons.flag_outlined,
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(
-        12,
-        4,
-        12,
-        8,
-      ),
+        padding: const EdgeInsets.fromLTRB(12, 4, 12, 8),
         child: BsFormRow(
           fieldWidth: 220,
           maxColumns: 3,
@@ -239,12 +284,12 @@ class BranchViewPage extends ConsumerWidget {
           runSpacing: 10,
           children: [
             _StatusDetailItem(label: 'Status', isActive: branch.isActive),
-        
+
             _DetailItem(
               label: 'Effective From',
               value: _formatDate(branch.effectiveFrom),
             ),
-        
+
             _DetailItem(
               label: 'Effective To',
               value: _formatDate(branch.effectiveTo),
@@ -406,7 +451,6 @@ class _SummaryTag extends StatelessWidget {
     );
   }
 }
-
 
 class _DetailItem extends StatelessWidget {
   const _DetailItem({required this.label, required this.value});

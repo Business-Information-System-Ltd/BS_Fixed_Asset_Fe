@@ -16,26 +16,67 @@
 
 ===============================================================================
 */
+
 import '../../domain/model/branch.dart';
 import '../dto/branch_dto.dart';
 
 class BranchMapper {
   const BranchMapper._();
 
-  static Branch fromDto(BranchDto dto) {
+  static Branch fromDto(
+    BranchDto dto,
+  ) {
     return Branch(
       id: dto.id,
-      organizationUnit: dto.organizationUnit,
-      branchCode: dto.branchCode,
-      branchName: dto.branchName,
-      legalEntity: dto.legalEntity,
-      branchType: dto.branchType,
-      branchManagerId: dto.branchManagerId,
-      regionCode: dto.regionCode,
-      zoneCode: dto.zoneCode,
-      isHeadOffice: dto.isHeadOffice,
-      isBankBranch: dto.isBankBranch,
-      isActive: dto.isActive,
+
+      organizationUnit:
+          dto.organizationUnit,
+
+      branchCode:
+          dto.branchCode,
+
+      branchName:
+          dto.branchName,
+
+      legalEntity:
+          dto.legalEntity,
+
+      branchType:
+          dto.branchType,
+
+      region:
+          dto.region,
+
+      regionDetail:
+          dto.regionDetail,
+
+      zone:
+          dto.zone,
+
+      zoneDetail:
+          dto.zoneDetail,
+
+      address:
+          dto.address,
+
+      addressDetail:
+          dto.addressDetail,
+
+      latitude:
+          dto.latitude,
+
+      longitude:
+          dto.longitude,
+
+      isHeadOffice:
+          dto.isHeadOffice,
+
+      isBankBranch:
+          dto.isBankBranch,
+
+      isActive:
+          dto.isActive,
+
       isCostCenter:
           dto.isCostCenter,
 
@@ -47,13 +88,24 @@ class BranchMapper {
 
       isAssetAssignable:
           dto.isAssetAssignable,
-          effectiveFrom:
+
+      effectiveFrom:
           dto.effectiveFrom,
 
       effectiveTo:
           dto.effectiveTo,
-      createdAt: dto.createdAt,
-      updatedAt: dto.updatedAt,
+
+      createdBy:
+          dto.createdBy,
+
+      updatedBy:
+          dto.updatedBy,
+
+      createdAt:
+          dto.createdAt,
+
+      updatedAt:
+          dto.updatedAt,
     );
   }
 }

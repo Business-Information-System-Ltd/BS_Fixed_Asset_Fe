@@ -81,7 +81,7 @@ class _BsLookupSearchBoxState extends State<BsLookupSearchBox> {
       builder: (context) => AlertDialog(
         title: Text(widget.label),
         content: SizedBox(
-          width: 760,
+          width: 480,
           child: BsPlutoGridLookup(
             columns: widget.columns,
             rows: rows,

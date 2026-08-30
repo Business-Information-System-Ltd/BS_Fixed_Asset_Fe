@@ -16,6 +16,11 @@
 
 ===============================================================================
 */
+
+import '../../../address/domain/model/address.dart';
+import '../../../region/domain/model/region.dart';
+import '../../../zone/domain/model/zone.dart';
+
 class Branch {
   const Branch({
     required this.id,
@@ -24,24 +29,41 @@ class Branch {
     required this.branchName,
     required this.legalEntity,
     required this.branchType,
-    this.branchManagerId,
-    this.regionCode,
-    this.zoneCode,
+
+    this.region,
+    this.regionDetail,
+
+    this.zone,
+    this.zoneDetail,
+
+    this.address,
+    this.addressDetail,
+
+    this.latitude,
+    this.longitude,
+
     required this.isHeadOffice,
     required this.isBankBranch,
     required this.isActive,
+
     required this.isCostCenter,
     required this.isProfitCenter,
     required this.isInventoryStorable,
     required this.isAssetAssignable,
+
     this.effectiveFrom,
     this.effectiveTo,
+
+    this.createdBy,
+    this.updatedBy,
+
     this.createdAt,
     this.updatedAt,
   });
 
   final int id;
-  final int organizationUnit;
+
+  final int? organizationUnit;
 
   final String branchCode;
   final String branchName;
@@ -49,20 +71,37 @@ class Branch {
   final int legalEntity;
 
   final String branchType;
-  final String? branchManagerId;
 
-  final String? regionCode;
-  final String? zoneCode;
+  
+  final int? region;
+  final Region? regionDetail;
+
+  final int? zone;
+  final Zone? zoneDetail;
+
+  final int? address;
+  final Address? addressDetail;
+
+
+  final double? latitude;
+  final double? longitude;
 
   final bool isHeadOffice;
   final bool isBankBranch;
   final bool isActive;
+
   final bool isCostCenter;
   final bool isProfitCenter;
   final bool isInventoryStorable;
   final bool isAssetAssignable;
+
+ 
   final DateTime? effectiveFrom;
   final DateTime? effectiveTo;
+
+  final String? createdBy;
+  final String? updatedBy;
+
   final DateTime? createdAt;
   final DateTime? updatedAt;
 }
