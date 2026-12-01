@@ -23,7 +23,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/bs_app_theme.dart';
 import '../../core/shell/bs_shell_state_provider.dart';
 
-import '../header/bs_legal_entity_selector.dart';
 import '../header/bs_help_button.dart';
 import '../header/bs_notification_button.dart';
 import '../header/bs_user_menu.dart';
@@ -98,8 +97,7 @@ class BsHeaderBar
                 alignment:
                     Alignment.centerLeft,
 
-                child:
-                    BsLegalEntitySelector(),
+                
               ),
             ),
 
